@@ -95,6 +95,10 @@
     var onChange = function () { if (desktop.matches) closeMenu(); };
     if (desktop.addEventListener) desktop.addEventListener('change', onChange);
     else if (desktop.addListener) desktop.addListener(onChange);
+
+    /* Флаг для аварийного дубля в index.html: если core.js не загрузится или
+       упадёт до этого места, переключатель меню всё равно заработает. */
+    window.__siteMenuBound = true;
   }
 
   /* ---------------------------------------------------------------------- */

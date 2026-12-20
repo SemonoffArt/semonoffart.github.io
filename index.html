@@ -1662,5 +1662,53 @@
   <script src="assets/site-data.js"></script>
   <script src="assets/core.js"></script>
   <script src="assets/signal.js"></script>
+  <script>
+    /* Аварийный дубль мобильного меню. При штатной работе assets/core.js флаг
+       __siteMenuBound уже выставлен, и этот блок ничего не делает. Если core.js
+       не загрузился или упал до привязки, переключатель «Меню» всё равно
+       открывает и закрывает навигацию, а ссылки работают как обычные якоря. */
+    (function () {
+      var start = function () {
+        window.setTimeout(function () {
+          if (window.__siteMenuBound) return;
+          var toggle = document.querySelector('[data-menu-toggle]');
+          var nav = document.querySelector('[data-nav]');
+          if (!toggle || !nav) return;
+          var root = document.documentElement;
+          var label = toggle.querySelector('.menu-toggle__label');
+          function sync() {
+            var open = nav.classList.contains('is-open');
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+            if (label) label.textContent = open ? 'Закрыть' : 'Меню';
+          }
+          function closeMenu() { nav.classList.remove('is-open'); root.classList.remove('nav-open'); sync(); }
+          function openMenu() { nav.classList.add('is-open'); root.classList.add('nav-open'); sync(); }
+          toggle.addEventListener('click', function () {
+            if (nav.classList.contains('is-open')) closeMenu(); else openMenu();
+          });
+          nav.addEventListener('click', function (event) {
+            if (event.target.closest('a')) closeMenu();
+          });
+          document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && nav.classList.contains('is-open')) { closeMenu(); toggle.focus(); }
+          });
+          document.addEventListener('pointerdown', function (event) {
+            if (!nav.classList.contains('is-open')) return;
+            if (nav.contains(event.target) || toggle.contains(event.target)) return;
+            closeMenu();
+          });
+          var desktop = window.matchMedia('(min-width: 961px)');
+          var onChange = function () { if (desktop.matches) closeMenu(); };
+          if (desktop.addEventListener) desktop.addEventListener('change', onChange);
+          else if (desktop.addListener) desktop.addListener(onChange);
+          sync();
+          window.__siteMenuBound = true;
+        }, 0);
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+      else start();
+    })();
+  </script>
 </body>
 </html>
