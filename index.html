@@ -1440,13 +1440,15 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="shell">
         <div class="contact__head">
-          <div class="contact__mast" data-reveal>
-            <div class="masthead__rail">
+          <!-- Рельс мачтхеда — отдельной строкой на всю ширину контентного блока,
+               чтобы разделительная линия раздела 07 шла до правого края, как в 01–06. -->
+          <div class="masthead__rail" data-reveal>
             <span class="masthead__index" aria-hidden="true">07</span>
             <span class="masthead__label">Контакты</span>
-              <span class="masthead__rule" aria-hidden="true"></span>
-              <span class="masthead__meta">Екатеринбург · Россия</span>
-            </div>
+            <span class="masthead__rule" aria-hidden="true"></span>
+            <span class="masthead__meta">Екатеринбург · Россия</span>
+          </div>
+          <div class="contact__mast" data-reveal>
             <h2 class="masthead__title contact__title" id="contact-title">Подать<br> сигнал.</h2>
           </div>
           <div class="contact__aside" data-reveal>
@@ -1466,7 +1468,6 @@
               </button>
               <span class="copy-status" data-copy-status aria-live="polite"></span>
             </div>
-            <p class="contact__place">Екатеринбург · Россия · с 2000 года</p>
           </div>
 
           <div class="contact__channels" data-reveal>
@@ -1506,6 +1507,10 @@
               </li>
             </ul>
           </div>
+
+          <!-- Геолокация — отдельной строкой под сеткой: её разделитель, как и
+               линия мачтхеда, идёт на всю ширину контентного блока. -->
+          <p class="contact__place">Екатеринбург · Россия · с 2000 года</p>
         </div>
 
         <div class="contact__sign" aria-hidden="true">

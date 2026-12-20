@@ -2432,9 +2432,11 @@ strong { font-weight: 600; }
 .contact__head {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 22px;
+  row-gap: 0;
+  column-gap: 22px;
   align-items: end;
 }
+.contact__head > .masthead__rail { grid-column: 1 / -1; }
 .contact__title {
   margin-top: clamp(22px, 3vw, 36px);
   margin-bottom: 0;
@@ -2443,7 +2445,7 @@ strong { font-weight: 600; }
   letter-spacing: -0.008em;
   color: var(--ink);
 }
-.contact__aside { padding-bottom: 8px; }
+.contact__aside { padding-bottom: 8px; margin-top: 22px; }
 .contact__lead {
   max-width: 44ch;
   margin-bottom: 14px;
@@ -2470,6 +2472,8 @@ strong { font-weight: 600; }
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(28px, 4vw, 48px);
   align-items: start;
+  row-gap: 20px;
+  column-gap: clamp(28px, 4vw, 48px);
   margin-top: clamp(34px, 4.6vw, 60px);
 }
 .contact__primary { min-width: 0; }
@@ -2540,7 +2544,8 @@ strong { font-weight: 600; }
   color: var(--ink);
 }
 .contact__place {
-  margin-top: 20px;
+  grid-column: 1 / -1;
+  margin-top: 0;
   padding-top: 14px;
   border-top: 1px solid rgba(20, 20, 16, 0.4);
   font-family: var(--font-mono);
@@ -2553,8 +2558,9 @@ strong { font-weight: 600; }
 }
 
 .contact__channels {
+  --ch-pad-x: clamp(12px, 1.8vw, 20px);
   min-width: 0;
-  padding: clamp(12px, 1.6vw, 18px) clamp(12px, 1.8vw, 20px) 6px;
+  padding: clamp(12px, 1.6vw, 18px) var(--ch-pad-x) 6px;
   background: var(--ink);
   color: var(--bone);
   box-shadow: 8px 8px 0 var(--bone);
@@ -2569,7 +2575,7 @@ strong { font-weight: 600; }
   text-transform: uppercase;
   color: var(--muted-dark);
 }
-.channels { display: flex; flex-direction: column; }
+.channels { display: flex; flex-direction: column; margin-inline: calc(var(--ch-pad-x) * -1); }
 .channels li { border-top: 1px solid rgba(239, 233, 221, 0.17); }
 .channel {
   display: grid;
@@ -2577,7 +2583,7 @@ strong { font-weight: 600; }
   align-items: center;
   column-gap: 8px;
   min-height: 62px;
-  padding: 10px 8px 10px 9px;
+  padding: 10px calc(8px + var(--ch-pad-x)) 10px calc(9px + var(--ch-pad-x));
   color: var(--bone);
   transition: background-color 0.22s ease, color 0.22s ease;
 }
@@ -2652,14 +2658,15 @@ strong { font-weight: 600; }
 
 @media (min-width: 900px) {
   .contact__head { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: clamp(32px, 5vw, 72px); }
+  .contact__aside { margin-top: 0; }
 }
 @media (min-width: 960px) {
   .contact__grid { grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); column-gap: clamp(32px, 5vw, 72px); }
 }
 @media (max-width: 480px) {
-  .contact__channels { padding: 10px 8px 4px; box-shadow: 6px 6px 0 var(--bone); }
+  .contact__channels { --ch-pad-x: 8px; padding: 10px var(--ch-pad-x) 4px; box-shadow: 6px 6px 0 var(--bone); }
   .channels__label { padding: 4px 6px 10px; font-size: 8px; }
-  .channel { grid-template-columns: 20px 70px minmax(0, 1fr) 28px; column-gap: 6px; min-height: 58px; padding: 9px 4px 9px 6px; }
+  .channel { grid-template-columns: 20px 70px minmax(0, 1fr) 28px; column-gap: 6px; min-height: 58px; padding: 9px calc(4px + var(--ch-pad-x)) 9px calc(6px + var(--ch-pad-x)); }
   .channel__value { font-size: 1rem; }
   .channel__icon { width: 28px; height: 28px; }
   .contact__email { font-size: clamp(1.6rem, 8.6vw, 2rem); text-underline-offset: 6px; }
