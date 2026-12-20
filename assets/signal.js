@@ -257,9 +257,9 @@
        токены шины (--wire-*), чтобы не менять яркую палитру Signal у
        заголовков, кнопок и номерных знаков. */
     var WIRE_COLORS = [
-      readToken('--wire-copper', '#d08f6e'),
-      readToken('--wire-ochre', '#cfb27c'),
-      readToken('--wire-stone', '#c4bbaa')
+      readToken('--wire-copper', '#dd8457'),
+      readToken('--wire-ochre', '#d9ae63'),
+      readToken('--wire-stone', '#ddd4c3')
     ];
     /* Шина идёт справа от центрального блока контента. Отступ считается от
        правого края мачтхеда (контентной колонки) до оси жгута: 72 px, а на
