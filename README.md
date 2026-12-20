@@ -52,7 +52,9 @@ python -m http.server 4173 --bind 127.0.0.1 --directory _site
 
 ## Публикация
 
-Репозиторий на GitHub переименован в `SemonoffArt/semonoffart.github.io`; живой сайт — <https://semonoffart.github.io/>. Пуш в `main` обновляет GitHub Pages: штатный `pages-build-deployment` собирает и публикует сайт. Дополнительный workflow `.github/workflows/jekyll.yml` (`Deploy Jekyll site to Pages`) сейчас падает на шаге `Setup Ruby` (устаревшая привязка action) и требует отдельной починки; на публикацию это не влияет, пока работает штатная сборка Pages.
+Репозиторий на GitHub переименован в `SemonoffArt/semonoffart.github.io`; живой сайт — <https://semonoffart.github.io/>. Пуш в `main` обновляет GitHub Pages: сборку и деплой выполняет workflow `.github/workflows/jekyll.yml` (`Deploy Jekyll site to Pages`) — build с Jekyll и deploy через `actions/deploy-pages`, а также штатный `pages-build-deployment`.
+
+Workflow починен: причина падения `Setup Ruby` была в старом закреплённом коммите `ruby/setup-ruby@4a9ddd6f…` (v1.207.0), который не распознавал новый GitHub-hosted раннер `ubuntu-26.04-x64` и считал его self-hosted. Теперь используются `ruby/setup-ruby@v1` (актуальный релиз с prebuilt Ruby 3.1.7 для `ubuntu-26.04`) и актуальные мажоры `actions/checkout@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5` (Node 24). Проверочный запуск после фикса зелёный: run #57 — build (Checkout → Setup Ruby → Setup Pages → Build with Jekyll → Upload artifact) и deploy успешны, без предупреждений о Node 20; сайт опубликован.
 
 ## Проверки
 
