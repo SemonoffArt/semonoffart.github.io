@@ -100,9 +100,6 @@ html.dialog-open {
 /* Gentle scale variant: data-reveal="zoom" */
 .js [data-reveal="zoom"] { --reveal-y: 22px; --reveal-scale: 0.965; }
 
-/* Concept switcher is inserted by core.js on pages with data-concept.
-   Its styling lives in dock.css. */
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   .js [data-reveal] {
@@ -118,6 +115,5 @@ html.dialog-open {
     opacity: 1 !important;
     transform: none !important;
   }
-  .scroll-progress,
-  .proto-dock { display: none !important; }
+  .scroll-progress { display: none !important; }
 }

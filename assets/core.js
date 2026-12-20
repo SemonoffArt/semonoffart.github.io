@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Shared interactions основной страницы (перенесено из concepts/assets/core.js).
+   Shared interactions основного сайта.
    No dependencies. Everything is progressive enhancement.
    HTML contract (all optional except the script itself):
-     <html data-root="../../" data-concept="dispatch">   (concept = dispatch|blueprint|signal)
+     <html data-root="./">
      [data-header]                header gets .is-scrolled after 24px
      [data-menu-toggle]           mobile menu button, aria-expanded managed
      [data-nav]                   mobile menu panel; .is-open toggled
@@ -515,49 +515,6 @@
     });
   }
 
-  function initDock() {
-    var current = html.dataset.concept;
-    if (!current) return;
-    var concepts = [
-      { id: 'dispatch', letter: 'A', name: 'Диспетчерская', aria: 'Концепт A — Диспетчерская' },
-      { id: 'blueprint', letter: 'B', name: 'Чертёж', aria: 'Концепт B — Инженерный чертёж' },
-      { id: 'signal', letter: 'C', name: 'Сигнал', aria: 'Концепт C — Промышленный сигнал' },
-    ];
-    var nav = doc.createElement('nav');
-    nav.className = 'proto-dock';
-    nav.setAttribute('aria-label', 'Концепты редизайна');
-    nav.innerHTML =
-      '<a class="proto-dock__link proto-dock__all" href="' + escapeHtml(root + 'concepts/') + '" aria-label="Все концепты — сравнение" title="Все концепты">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>' +
-        '<span class="proto-dock__name">Концепты</span>' +
-      '</a>' +
-      '<span class="proto-dock__divider" aria-hidden="true"></span>' +
-      concepts.map(function (concept) {
-        var isCurrent = concept.id === current;
-        return '<a class="proto-dock__link" data-dock="' + concept.id + '" href="' + escapeHtml(root + 'concepts/' + concept.id + '/') + '"' +
-          (isCurrent ? ' aria-current="page"' : '') + '>' +
-          '<span class="proto-dock__letter">' + concept.letter + '</span>' +
-          '<span class="proto-dock__name">' + escapeHtml(concept.name) + '</span></a>';
-      }).join('');
-    doc.body.appendChild(nav);
-
-    // На узких экранах не закрываем доком первый экран: показываем переключатель
-    // после того, как посетитель прокрутил hero.
-    var mobileQuery = window.matchMedia('(max-width: 760px)');
-    var syncDockVisibility = function () {
-      if (!mobileQuery.matches) {
-        nav.classList.remove('is-tucked');
-        return;
-      }
-      nav.classList.toggle('is-tucked', window.scrollY < window.innerHeight * 0.72);
-    };
-    window.addEventListener('scroll', syncDockVisibility, { passive: true });
-    window.addEventListener('resize', syncDockVisibility, { passive: true });
-    if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', syncDockVisibility);
-    else if (mobileQuery.addListener) mobileQuery.addListener(syncDockVisibility);
-    syncDockVisibility();
-  }
-
   function initLoaded() {
     window.requestAnimationFrame(function () {
       window.requestAnimationFrame(function () { html.classList.add('is-loaded'); });
@@ -566,7 +523,6 @@
 
   function init() {
     initLoaded();
-    initDock();
     initMenu();
     initHeader();
     initProgress();

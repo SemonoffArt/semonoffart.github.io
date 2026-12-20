@@ -3103,6 +3103,15 @@ strong { font-weight: 600; }
   padding: clamp(18px, 2.4vw, 30px);
   background: var(--bone);
 }
+.gh-card__media--screen {
+  background: radial-gradient(120% 110% at 50% 0%, #191a15 0%, #0b0c09 72%);
+}
+/* Широкий скриншот интерфейса показываем целиком: без обрезки боковых панелей */
+.gh-card__img--wide {
+  object-fit: contain;
+  object-position: center;
+  background: #0b0c09;
+}
 .gh-card__media--placeholder {
   --r-muted: #b8b5a7;
   --r-line: rgba(239, 233, 221, 0.2);
@@ -3260,6 +3269,7 @@ strong { font-weight: 600; }
   }
   .gh-card:hover .gh-card__img { transform: scale(1.035); }
   .gh-card:hover .gh-card__img--mascot { transform: none; }
+  .gh-card:hover .gh-card__img--wide { transform: none; }
 }
 .gh-card:focus-visible {
   --r-fg: var(--ink);

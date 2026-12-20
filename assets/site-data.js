@@ -43,7 +43,7 @@ window.SITE = {
     {
       id: 'plc', n: '02', short: 'ПЛК', label: 'Логика', title: 'ПЛК и прикладные алгоритмы',
       text: 'Программирую контроллеры разных производителей и пишу логику, которую можно проверить, сопровождать и масштабировать.',
-      points: ['Siemens S7-1500 / S7-400: TIA Portal, STEP 7, WinCC', 'Allen-Bradley, RSLogix 5000, FactoryTalk; GE Fanuc, Proficy', 'ОВЕН, CODESYS, Mitsubishi FX, Weintek, METSO, ACESYS', 'МЭК 61131-3: LD, FBD, IL, STL, ST'],
+      points: ['Siemens S7-1500 / S7-1200 / S7-400 / S7-300 /: TIA Portal, STEP 7, WinCC', 'Allen-Bradley RSLogix 5000, GE Fanuc, Proficy', 'ОВЕН, CODESYS, Mitsubishi FX', 'МЭК 61131-3: LD, FBD, IL, STL, ST'],
     },
     {
       id: 'net', n: '03', short: 'СЕТИ', label: 'Связь', title: 'Промышленные сети и обмен данными',
