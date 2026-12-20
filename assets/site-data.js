@@ -223,7 +223,7 @@ window.SITE = {
       coverAlt: 'Мнемосхема «ККД-2» — экран АСУ корпуса крупного дробления',
       summary: 'АСУ корпуса крупного дробления и прикладные алгоритмы для Siemens S7-1500 и S7-400.',
       tags: ['S7-1500', 'TIA Portal', 'STEP 7'],
-      meta: 'Siemens S7-1500 · S7-400 · TIA Portal',
+      meta: 'Siemens S7-1500 · TIA Portal · FLS ECS8 ',
       intro: 'Три задачи, где важна не только программа, но и предсказуемое поведение: система автоматизации корпуса крупного дробления и два прикладных алгоритма для конвейеров. Исходный код открыт на GitHub.',
       items: [
         {
@@ -263,64 +263,7 @@ window.SITE = {
       ],
     },
     {
-      id: 'python', num: '03', kicker: 'Python / автоматизация', media: 'screens',
-      cardTitle: '«MH Editor» и инструменты ПНР',
-      cover: 'mh-editor.webp',
-      coverAlt: 'Окно приложения MH Editor — редактора часов технического обслуживания',
-      summary: 'Редактор моточасов, конвертер трендов, SQL-утилиты и Telegram-бот для быстрого доступа к данным АСУ ТП.',
-      tags: ['Python', 'SNAP7', 'Tkinter'],
-      meta: 'Python · SNAP7 · Jupyter Lab · MS SQL',
-      intro: 'Инженерные инструменты, которые забирают рутину на себя: правка моточасов, конвертация трендов, работа с архивами SCADA и доступ к данным с телефона. Исходники — на GitHub.',
-      items: [
-        {
-          title: 'MH Editor — редактор часов техобслуживания',
-          meta: 'Python · Tkinter · SNAP7 · Siemens S7',
-          text: 'Приложение для редактирования часов технического обслуживания оборудования напрямую в DB-блоках контроллера Siemens S7 через интуитивный графический интерфейс.',
-          images: [
-            { src: 'mh-editor.webp', alt: 'Окно приложения MH Editor для редактирования моточасов', caption: 'MH Editor' },
-          ],
-          links: [
-            { label: 'Исходный код и документация на GitHub', href: 'https://github.com/SemonoffArt/rh_editor', kind: 'github' },
-          ],
-        },
-        {
-          title: 'XML2XLS — тренды ECS8 в Excel',
-          meta: 'Python · FLS ECS8 · XLSX',
-          text: 'Утилита для преобразования выгруженных данных трендов SCADA-системы FLS ECS8 из XML в XLSX.',
-          links: [
-            { label: 'Посмотреть видео работы', href: 'files/video/xml2xls.mp4', kind: 'video' },
-            { label: 'Исходный код на GitHub', href: 'https://github.com/SemonoffArt/xml2xls', kind: 'github' },
-          ],
-        },
-        {
-          title: 'Инструменты пусконаладки SCADA FLS ECS8',
-          meta: 'Jupyter Lab · MS SQL',
-          text: 'Набор утилит для работы с данными SCADA FLS ECS8 в MS SQL. На видео — редактор текстовых записей.',
-          links: [
-            { label: 'Посмотреть видео работы', href: 'files/video/sql_get_put_txt.mp4', kind: 'video' },
-            { label: 'Исходный код на GitHub', href: 'https://github.com/SemonoffArt/ECS8_SQL', kind: 'github' },
-          ],
-        },
-        {
-          title: 'Telegram-бот для доступа к данным АСУ ТП',
-          meta: 'Python · REST API · OpenCV · VNC · Bitrix24',
-          text: 'Снимки с камер и ECS-экранов, технологические данные с веб-сервера, поиск тегов по SCADA и электросхемам, погода и интеграция с Bitrix24 — в одном боте.',
-          bullets: [
-            'Камеры технологического видеонаблюдения (Trassir, REST API)',
-            'Снимки ECS-экранов SCADA (VNC, компьютерное зрение OpenCV)',
-            'Данные с веб-сервера АСУ ТП и поиск тегов по интерфейсам',
-            'Поиск тегов в электросхемах: парсинг и редактирование PDF',
-            'Погода от Яндекса и интеграция с Bitrix24',
-          ],
-          links: [
-            { label: 'Посмотреть демо бота', href: 'files/video/tg_bot_demo.mp4', kind: 'video' },
-            { label: 'Исходный код на GitHub', href: 'https://github.com/SemonoffArt/plg_web_telebot', kind: 'github' },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'electrical', num: '04', kicker: 'Проектирование / шкафы', media: 'screens',
+      id: 'electrical', num: '03', kicker: 'Проектирование / шкафы', media: 'screens',
       cardTitle: 'Электросхемы и шкафы',
       cover: 'electrical-fuel.webp',
       coverAlt: 'Электрическая принципиальная схема АСУ продуктовой насосной станции',
@@ -359,7 +302,7 @@ window.SITE = {
       ],
     },
     {
-      id: 'docs', num: '05', kicker: 'Документация / оператору', media: 'docs',
+      id: 'docs', num: '04', kicker: 'Документация / оператору', media: 'docs',
       cardTitle: 'Руководства, по которым работают',
       cover: 'docs-adr.webp',
       coverAlt: 'Титульный лист руководства оператора отделения АДР',
@@ -406,7 +349,7 @@ window.SITE = {
       ],
     },
     {
-      id: 'data', num: '06', kicker: 'Данные / Grafana / InfluxDB', media: 'screens',
+      id: 'data', num: '05', kicker: 'Данные / Grafana / InfluxDB', media: 'screens',
       cardTitle: 'Производство в понятной картине',
       cover: 'grafana-report.webp',
       coverAlt: 'Дашборд Grafana с технологическими отчётами ЗИФ',
