@@ -2970,26 +2970,8 @@ strong { font-weight: 600; }
   stroke-width: 0.7;
 }
 
-/* Отводы к номерным знакам разделов. */
-.wb-stub {
-  fill: none;
-  stroke-linecap: round;
-}
-.wb-stub--casing {
-  stroke: var(--wire-casing);
-  opacity: 0.46;
-}
-.wb-stub--core {
-  stroke: var(--wire-copper);
-  opacity: 0.72;
-  transition: stroke 0.16s ease, opacity 0.16s ease;
-}
-.wb-stub--core.is-live {
-  stroke: var(--wire-stone);
-  opacity: 0.94;
-}
-
-/* Узлы на шине: спокойное кольцо, деликатный ореол при прохождении импульса. */
+/* Точки на шине напротив разделов: только кольцо с точкой и деликатный
+   ореол при прохождении импульса; отводных линий к контенту нет. */
 .wb-node__halo {
   fill: var(--wire-copper);
   opacity: 0;
@@ -3063,7 +3045,6 @@ strong { font-weight: 600; }
   .wb-node__halo,
   .wb-node__ring,
   .wb-node__dot,
-  .wb-stub--core,
   .masthead__index { transition: none !important; }
   .wb-pulse { display: none !important; }
 }

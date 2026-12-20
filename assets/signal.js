@@ -304,7 +304,6 @@
         node.live = false;
         node.until = 0;
         if (node.el) node.el.classList.remove('is-live');
-        if (node.stubCore) node.stubCore.classList.remove('is-live');
         if (node.badge) node.badge.classList.remove('is-energized');
       });
     }
@@ -316,7 +315,6 @@
       if (lit === node.live) return;
       node.live = lit;
       node.el.classList.toggle('is-live', lit);
-      if (node.stubCore) node.stubCore.classList.toggle('is-live', lit);
       node.badge.classList.toggle('is-energized', lit);
     }
     /* После остановки прокрутки свечение плавно гаснет: один короткий таймер,
@@ -457,19 +455,9 @@
       svg.appendChild(makeCap(startY));
       svg.appendChild(makeCap(endY));
 
-      /* Отводы от правой шины к правому краю контентной колонки на высоте
-         номерных знаков разделов (сами знаки остаются слева и загораются
-         синхронно). Кончик отвода не доходит 8 px до правого края контента,
-         чтобы не упираться в правые подписи мачтхеда. */
-      var stubs = makeSvg('g', { 'class': 'wb-stubs' });
-      var stubEndX = contentRight + 8;
-      nodes.forEach(function (node) {
-        var d = 'M ' + r2(railX) + ' ' + r2(node.y) + ' L ' + r2(stubEndX) + ' ' + r2(node.y);
-        stubs.appendChild(makeSvg('path', { 'class': 'wb-stub wb-stub--casing', d: d, 'stroke-width': 4 }));
-        node.stubCore = makeSvg('path', { 'class': 'wb-stub wb-stub--core', d: d, 'stroke-width': 1.6 });
-        stubs.appendChild(node.stubCore);
-      });
-      svg.appendChild(stubs);
+      /* Линии-отводы от шины к разделам не рисуются: напротив каждого
+         номерного знака прямо на жгуте остаётся только точка-узел (ниже),
+         которая вспыхивает, когда мимо проходит импульс. */
 
       /* Импульсы. Их экранная позиция — функция прокрутки, поэтому при
          скролле вниз они обгоняют страницу, а при скролле вверх бегут назад. */
