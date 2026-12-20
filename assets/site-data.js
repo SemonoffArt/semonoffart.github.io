@@ -60,7 +60,7 @@ window.SITE = {
   skills: [
     {
       title: 'ПЛК и среды разработки',
-      items: ['Siemens S7-1500 / 200 / 400 / 300', 'TIA Portal', 'STEP7', 'Allen-Bradley', 'RSLogix 5000', 'GE Fanuc', 'Proficy ME', 'Mitsubishi', 'ОВЕН', 'CODESYS', 'ACESYS'],
+      items: ['Siemens S7-1500 / 1200 / 400 / 300', 'TIA Portal', 'STEP7', 'Allen-Bradley', 'RSLogix 5000', 'GE Fanuc', 'Proficy ME', 'Mitsubishi', 'ОВЕН', 'CODESYS', 'ACESYS'],
     },
     {
       title: 'SCADA и HMI',
