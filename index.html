@@ -80,7 +80,7 @@
           <p class="nav__extra-label">Прямая связь</p>
           <a class="nav__extra-mail" href="mailto:semonoff@gmail.com">semonoff@gmail.com</a>
           <div class="nav__extra-actions">
-            <a class="btn btn--orange btn--md" href="files/Резюме Инженер АСУ ТП Семёнов А А.pdf" download>
+            <a class="btn btn--orange btn--md" href="files/Семёнов Артемий — резюме (АСУ ТП).pdf" download>
               <span>Скачать резюме</span>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
             </a>
@@ -94,7 +94,7 @@
       </nav>
 
       <div class="header__actions">
-        <a class="header__resume" href="files/Резюме Инженер АСУ ТП Семёнов А А.pdf" download aria-label="Скачать резюме в PDF">
+        <a class="header__resume" href="files/Семёнов Артемий — резюме (АСУ ТП).pdf" download aria-label="Скачать резюме в PDF">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
           <span>Резюме</span>
         </a>
@@ -140,7 +140,7 @@
               <span>Смотреть кейсы</span>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="btn btn--ghost btn--lg" href="files/Резюме Инженер АСУ ТП Семёнов А А.pdf" download>
+            <a class="btn btn--ghost btn--lg" href="files/Семёнов Артемий — резюме (АСУ ТП).pdf" download>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
               <span>Скачать резюме</span>
               <span class="btn__meta">PDF</span>
@@ -861,7 +861,7 @@
 
         <div class="cases__list">
           <!-- 01 -->
-          <a class="case-card" href="?case=hmi" data-case="hmi" data-reveal>
+          <a class="case-card" href="?case=hmi" data-case="hmi" data-card="hmi" data-reveal>
             <div class="case-card__body">
               <div class="case-card__meta">
                 <span class="case-card__num" aria-hidden="true">01</span>
@@ -903,7 +903,7 @@
           </a>
 
           <!-- 02 -->
-          <a class="case-card case-card--flip" href="?case=plc" data-case="plc" data-reveal>
+          <a class="case-card case-card--flip" href="?case=plc" data-case="plc" data-card="plc" data-reveal>
             <div class="case-card__body">
               <div class="case-card__meta">
                 <span class="case-card__num" aria-hidden="true">02</span>
@@ -945,7 +945,7 @@
           </a>
 
           <!-- 03 -->
-          <a class="case-card" href="?case=electrical" data-case="electrical" data-reveal>
+          <a class="case-card" href="?case=electrical" data-case="electrical" data-card="electrical" data-reveal>
             <div class="case-card__body">
               <div class="case-card__meta">
                 <span class="case-card__num" aria-hidden="true">03</span>
@@ -987,7 +987,7 @@
           </a>
 
           <!-- 04 -->
-          <a class="case-card case-card--flip case-card--docs" href="?case=docs" data-case="docs" data-reveal>
+          <a class="case-card case-card--flip case-card--docs" href="?case=docs" data-case="docs" data-card="docs" data-reveal>
             <div class="case-card__body">
               <div class="case-card__meta">
                 <span class="case-card__num" aria-hidden="true">04</span>
@@ -1027,7 +1027,6 @@
               </div>
             </div>
           </a>
-
         </div>
 
         <!-- ================================================================
@@ -1036,11 +1035,14 @@
         <section class="cases-more" aria-labelledby="cases-more-title">
           <header class="cases-more__head" data-reveal>
             <div class="cases-more__heading">
-              <p class="cases-more__kicker"><span class="cases-more__rule" aria-hidden="true"></span>Python · данные · open source</p>
-              <div class="cases-more__title-row">
-                <span class="cases-more__num" aria-hidden="true">05</span>
-                <h3 class="cases-more__title" id="cases-more-title">Python, данные<br class="br-wide"> и открытый код.</h3>
+              <div class="case-card__meta cases-more__meta">
+                <span class="case-card__num cases-more__num" aria-hidden="true">05</span>
+                <div class="case-card__meta-col">
+                  <span class="case-card__kicker cases-more__kicker">Python · данные · open source</span>
+                  <span class="case-card__spec cases-more__spec">Grafana · InfluxDB · Python · ESP32 · 4 открытых проекта</span>
+                </div>
               </div>
+              <h3 class="case-card__title cases-more__title" id="cases-more-title">Python, данные и открытый код.</h3>
             </div>
             <p class="cases-more__lead">Кейс о данных, отчётности и диспетчеризации — и открытые проекты на GitHub: инженерные инструменты, поиск по SCADA и расчёт PID-регулятора.</p>
           </header>
@@ -1086,90 +1088,49 @@
               </div>
             </div>
           </a>
+
+          <!-- Открытые проекты · карточка-триггер попапа -->
+          <a class="case-card case-card--flip case-card--projects" href="?projects=1" data-projects-open data-card="projects" data-reveal aria-haspopup="dialog">
+            <div class="case-card__body">
+              <div class="case-card__meta">
+                <div class="case-card__meta-col">
+                  <span class="case-card__kicker">Open source / GitHub</span>
+                  <span class="case-card__spec">4 репозитория · Python · Flask · SCADA</span>
+                </div>
+              </div>
+              <h4 class="case-card__title" id="case-projects-title">Открытые проекты.</h4>
+              <p class="case-card__summary">Инженерные инструменты и SCADA-утилиты в открытом коде: описания, изображения из README проектов и переходы к исходникам.</p>
+              <div class="case-card__foot">
+                <ul class="case-card__tags" aria-label="Теги подборки">
+                  <li>Python</li><li>Flask</li><li>SCADA</li><li>Open source</li>
+                </ul>
+                <span class="case-card__cta">
+                  <span>Смотреть проекты</span>
+                  <span class="case-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="case-card__media">
+              <div class="case-card__frame">
+                <div class="case-card__bar" aria-hidden="true">
+                  <span class="case-card__bar-dots"><i></i><i></i><i></i></span>
+                  <span class="case-card__bar-title">Open source · GitHub</span>
+                  <span class="case-card__bar-type">4 проекта</span>
+                </div>
+                <div class="case-card__viewport">
+                  <div class="case-card__shift" data-parallax>
+                    <img class="case-card__img case-card__img--projects" src="assets/img/open-source-projects.webp" width="1600" height="1000"
+                         alt="Четыре открытых проекта: PID Calculator, Maintenance Alert, ECS7 DataLog и ECS7SEARCH"
+                         loading="lazy" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
           </div>
 
-          <!-- Открытые проекты на GitHub: четыре репозитория; изображения — из README проектов -->
-        <div class="gh-repos" data-reveal>
-          <div class="gh-repos__head">
-            <div class="gh-repos__heading">
-              <p class="gh-repos__kicker"><span class="gh-repos__mark" aria-hidden="true"></span>Open source · GitHub</p>
-              <h4 class="gh-repos__title" id="gh-repos-title">Открытые проекты.</h4>
-            </div>
-            <p class="gh-repos__lead">Инженерные инструменты и SCADA-утилиты в открытом коде: описания, изображения из README проектов и переходы к исходникам.</p>
-          </div>
-          <ol class="gh-repos__list" aria-labelledby="gh-repos-title">
-            <li>
-              <a class="gh-card" href="https://github.com/SemonoffArt/pid_calculator" target="_blank" rel="noopener noreferrer">
-                <span class="gh-card__media"><img class="gh-card__img" src="assets/img/repos/pid-calculator.webp" width="1200" height="999" alt="Скриншот веб-приложения PID Calculator: результаты расчёта PID-регулятора и графики переходных процессов из README проекта" loading="lazy" decoding="async"></span>
-                <span class="gh-card__body">
-                  <span class="gh-card__top">
-                    <span class="gh-card__num" aria-hidden="true">G01</span>
-                    <span class="gh-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                  </span>
-                  <span class="gh-card__name">PID Calculator</span>
-                  <span class="gh-card__slug">SemonoffArt / pid_calculator</span>
-                  <span class="gh-card__desc">Веб-приложение для идентификации процесса и подбора PID-регулятора по CSV-данным: модели FOPDT и IPDT, 11 методов настройки, симуляция и сравнение. Локально работает на Flask, онлайн — в браузере на Pyodide.</span>
-                  <span class="gh-card__tags"><span>Python</span><span>Flask</span><span>PID</span><span>Pyodide</span></span>
-                </span>
-                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
-              </a>
-            </li>
-            <li>
-              <a class="gh-card" href="https://github.com/SemonoffArt/ecs8plg" target="_blank" rel="noopener noreferrer">
-                <span class="gh-card__media gh-card__media--placeholder"><span class="gh-card__ph" aria-hidden="true"><span class="gh-card__ph-code">ECS8</span><span class="gh-card__ph-sub">PLG</span></span><span class="gh-card__ph-note">Скриншот появится позже</span></span>
-                <span class="gh-card__body">
-                  <span class="gh-card__top">
-                    <span class="gh-card__num" aria-hidden="true">G02</span>
-                    <span class="gh-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                  </span>
-                  <span class="gh-card__name">ECS8 PLG</span>
-                  <span class="gh-card__slug">SemonoffArt / ecs8plg</span>
-                  <span class="gh-card__desc">Плагин для SCADA-системы FLS ECS8. Исходный код и описание проекта — в репозитории на GitHub.</span>
-                  <span class="gh-card__tags"><span>ECS8</span><span>SCADA</span><span>плагин</span></span>
-                </span>
-                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
-              </a>
-            </li>
-            <li>
-              <a class="gh-card" href="https://github.com/SemonoffArt/ecs7datalog" target="_blank" rel="noopener noreferrer">
-                <span class="gh-card__media gh-card__media--screen"><img class="gh-card__img gh-card__img--wide" src="assets/img/repos/ecs7datalog.webp" width="1600" height="786" alt="Интерфейс ECS7 — данные, тренды и отчёты по ЗИФ1: график температуры _928_OUTDOOR_TEMP, панель точек и наборов, выбор периода" loading="lazy" decoding="async"></span>
-                <span class="gh-card__body">
-                  <span class="gh-card__top">
-                    <span class="gh-card__num" aria-hidden="true">G03</span>
-                    <span class="gh-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                  </span>
-                  <span class="gh-card__name">ECS7 DataLog</span>
-                  <span class="gh-card__slug">SemonoffArt / ecs7datalog</span>
-                  <span class="gh-card__desc">Журналирование и выгрузка данных SCADA-системы FLS ECS7. Исходный код и описание проекта — в репозитории на GitHub.</span>
-                  <span class="gh-card__tags"><span>ECS7</span><span>SCADA</span><span>данные</span></span>
-                </span>
-                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
-              </a>
-            </li>
-            <li>
-              <a class="gh-card" href="https://github.com/SemonoffArt/ecs7search" target="_blank" rel="noopener noreferrer">
-                <span class="gh-card__media"><img class="gh-card__img" src="assets/img/repos/ecs7search-ui.webp" width="1400" height="1073" alt="Интерфейс ECS7SEARCH — поиск тегов ЗИФ1 и ЗИФ2: запрос 140Y08, найденные теги на экранах и в списках I/O, результаты поиска по PDF" loading="lazy" decoding="async"></span>
-                <span class="gh-card__body">
-                  <span class="gh-card__top">
-                    <span class="gh-card__num" aria-hidden="true">G04</span>
-                    <span class="gh-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                  </span>
-                  <span class="gh-card__name">ECS7SEARCH</span>
-                  <span class="gh-card__slug">SemonoffArt / ecs7search</span>
-                  <span class="gh-card__desc">Мгновенный поиск тегов SCADA FLS ECS7/ECS8 по мнемосхемам ЗИФ1/ЗИФ2, PDF-схемам, спискам I/O и базам ABB FLSA Pro — с визуальным выделением на скриншотах экранов и аналитикой аварий Bus Fault.</span>
-                  <span class="gh-card__tags"><span>Python</span><span>Flask</span><span>ECS7 / ECS8</span><span>SCADA</span></span>
-                </span>
-                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
-              </a>
-            </li>
-          </ol>
-          <p class="gh-repos__more">
-            <a class="link-arrow" href="https://github.com/SemonoffArt" target="_blank" rel="noopener noreferrer">
-              Все репозитории на GitHub
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-          </p>
-        </div>
         </section>
 
         <p class="cases__foot" data-reveal>
@@ -1328,7 +1289,7 @@
 
         <div class="experience__foot" data-reveal>
           <p>Задачи, проекты и инструменты — в резюме.</p>
-          <a class="btn btn--ghost btn--md" href="files/Резюме Инженер АСУ ТП Семёнов А А.pdf" download>
+          <a class="btn btn--ghost btn--md" href="files/Семёнов Артемий — резюме (АСУ ТП).pdf" download>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
             <span>Скачать резюме</span>
             <span class="btn__meta">PDF</span>
@@ -1536,7 +1497,7 @@
                 </a>
               </li>
               <li>
-                <a class="channel channel--pdf" href="files/Резюме Инженер АСУ ТП Семёнов А А.pdf" download>
+                <a class="channel channel--pdf" href="files/Семёнов Артемий — резюме (АСУ ТП).pdf" download>
                   <span class="channel__idx" aria-hidden="true">04</span>
                   <span class="channel__name">Резюме</span>
                   <span class="channel__value">PDF · инженер АСУ ТП</span>
@@ -1589,6 +1550,109 @@
   <!-- Сквозная сигнальная шина: провода и импульсы между разделами 01–07.
        Строится в assets/signal.js; слой декоративный и не перехватывает ввод. -->
   <div class="wirebus" data-wirebus aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       ПОПАП «ОТКРЫТЫЕ ПРОЕКТЫ» (открывается карточкой из подраздела 05)
+       ==================================================================== -->
+  <dialog class="case-dialog projects-dialog" id="projects-dialog" aria-labelledby="projects-dialog-title">
+    <article class="case-dialog__panel">
+      <header class="case-dialog__top">
+        <p class="case-dialog__eyebrow">
+          <span>Open source</span>
+          <span class="case-dialog__eyebrow-dot" aria-hidden="true"></span>
+          <span>GitHub</span>
+          <span class="case-dialog__eyebrow-dot" aria-hidden="true"></span>
+          <span>4 проекта</span>
+        </p>
+        <button class="case-dialog__close" type="button" data-projects-close aria-label="Закрыть открытые проекты"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="case-dialog__scroll">
+        <div class="case-dialog__intro">
+          <p class="case-dialog__meta">4 репозитория · Python · Flask · SCADA · Excel</p>
+          <h2 class="case-dialog__title" id="projects-dialog-title">Открытые проекты.</h2>
+          <p class="case-dialog__lead">Инженерные инструменты и SCADA-утилиты в открытом коде: описания, изображения из README проектов и переходы к исходникам.</p>
+          <div class="case-dialog__tags">
+            <span class="case-dialog__tag">Python</span><span class="case-dialog__tag">Flask</span><span class="case-dialog__tag">SCADA</span><span class="case-dialog__tag">Open source</span>
+          </div>
+        </div>
+        <div class="projects-dialog__board">
+          <ol class="gh-repos__list" aria-label="Открытые проекты на GitHub">
+            <li>
+              <a class="gh-card" href="https://github.com/SemonoffArt/pid_calculator" target="_blank" rel="noopener noreferrer">
+                <span class="gh-card__media"><img class="gh-card__img" src="assets/img/repos/pid-calculator.webp" width="1200" height="999" alt="Скриншот веб-приложения PID Calculator: результаты расчёта PID-регулятора и графики переходных процессов из README проекта" loading="lazy" decoding="async"></span>
+                <span class="gh-card__body">
+                  <span class="gh-card__top">
+                    <span class="gh-card__num" aria-hidden="true">G01</span>
+                    <span class="gh-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                  </span>
+                  <span class="gh-card__name">PID Calculator</span>
+                  <span class="gh-card__slug">SemonoffArt / pid_calculator</span>
+                  <span class="gh-card__desc">Веб-приложение для идентификации процесса и подбора PID-регулятора по CSV-данным: модели FOPDT и IPDT, 11 методов настройки, симуляция и сравнение. Локально работает на Flask, онлайн — в браузере на Pyodide.</span>
+                  <span class="gh-card__tags"><span>Python</span><span>Flask</span><span>PID</span><span>Pyodide</span></span>
+                </span>
+                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
+              </a>
+            </li>
+            <li>
+              <a class="gh-card" href="https://github.com/SemonoffArt/maintenance_alert" target="_blank" rel="noopener noreferrer">
+                <span class="gh-card__media"><img class="gh-card__img" src="assets/img/repos/maintenance-alert.webp" width="1400" height="1107" alt="Веб-дашборд Maintenance Alert: график статусов обслуживания оборудования АСУТП, сводка «Обслужить / Внимание / Не требуется» и таблица оборудования с отметкой «Обслужено»" loading="lazy" decoding="async"></span>
+                <span class="gh-card__body">
+                  <span class="gh-card__top">
+                    <span class="gh-card__num" aria-hidden="true">G02</span>
+                    <span class="gh-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                  </span>
+                  <span class="gh-card__name">Maintenance Alert</span>
+                  <span class="gh-card__slug">SemonoffArt / maintenance_alert</span>
+                  <span class="gh-card__desc">Система обслуживания оборудования АСУТП: веб-дашборд, email-уведомления о сроках ТО, журнал работ, отчёты Excel и статистика.</span>
+                  <span class="gh-card__tags"><span>Python</span><span>Flask</span><span>Excel</span><span>email</span></span>
+                </span>
+                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
+              </a>
+            </li>
+            <li>
+              <a class="gh-card" href="https://github.com/SemonoffArt/ecs7datalog" target="_blank" rel="noopener noreferrer">
+                <span class="gh-card__media gh-card__media--screen"><img class="gh-card__img gh-card__img--wide" src="assets/img/repos/ecs7datalog.webp" width="1600" height="786" alt="Интерфейс ECS7 — данные, тренды и отчёты по ЗИФ1: график температуры _928_OUTDOOR_TEMP, панель точек и наборов, выбор периода" loading="lazy" decoding="async"></span>
+                <span class="gh-card__body">
+                  <span class="gh-card__top">
+                    <span class="gh-card__num" aria-hidden="true">G03</span>
+                    <span class="gh-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                  </span>
+                  <span class="gh-card__name">ECS7 DataLog</span>
+                  <span class="gh-card__slug">SemonoffArt / ecs7datalog</span>
+                  <span class="gh-card__desc">Журналирование и выгрузка данных SCADA-системы FLS ECS7. Исходный код и описание проекта — в репозитории на GitHub.</span>
+                  <span class="gh-card__tags"><span>ECS7</span><span>SCADA</span><span>данные</span></span>
+                </span>
+                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
+              </a>
+            </li>
+            <li>
+              <a class="gh-card" href="https://github.com/SemonoffArt/ecs7search" target="_blank" rel="noopener noreferrer">
+                <span class="gh-card__media"><img class="gh-card__img" src="assets/img/repos/ecs7search-ui.webp" width="1400" height="1073" alt="Интерфейс ECS7SEARCH — поиск тегов ЗИФ1 и ЗИФ2: запрос 140Y08, найденные теги на экранах и в списках I/O, результаты поиска по PDF" loading="lazy" decoding="async"></span>
+                <span class="gh-card__body">
+                  <span class="gh-card__top">
+                    <span class="gh-card__num" aria-hidden="true">G04</span>
+                    <span class="gh-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                  </span>
+                  <span class="gh-card__name">ECS7SEARCH</span>
+                  <span class="gh-card__slug">SemonoffArt / ecs7search</span>
+                  <span class="gh-card__desc">Мгновенный поиск тегов SCADA FLS ECS7/ECS8 по мнемосхемам ЗИФ1/ЗИФ2, PDF-схемам, спискам I/O и базам ABB FLSA Pro — с визуальным выделением на скриншотах экранов и аналитикой аварий Bus Fault.</span>
+                  <span class="gh-card__tags"><span>Python</span><span>Flask</span><span>ECS7 / ECS8</span><span>SCADA</span></span>
+                </span>
+                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
+              </a>
+            </li>
+          </ol>
+        </div>
+        <footer class="case-dialog__footer projects-dialog__footer">
+          <div class="case-dialog__footer-copy">
+            <span class="case-dialog__footer-label">Исходный код и документация</span>
+            <a class="case-dialog__mail" href="https://github.com/SemonoffArt" target="_blank" rel="noopener noreferrer">Все репозитории на GitHub</a>
+          </div>
+          <button class="case-dialog__done" type="button" data-projects-close>Закрыть</button>
+        </footer>
+      </div>
+    </article>
+  </dialog>
 
   <script src="assets/site-data.js"></script>
   <script src="assets/core.js"></script>

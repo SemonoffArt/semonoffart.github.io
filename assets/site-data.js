@@ -16,7 +16,7 @@ window.SITE = {
     githubLabel: 'SemonoffArt',
     vk: 'https://vk.com/semonoff_art',
     vkLabel: 'semonoff_art',
-    resume: 'files/Резюме Инженер АСУ ТП Семёнов А А.pdf',
+    resume: 'files/Семёнов Артемий — резюме (АСУ ТП).pdf',
     resumeLabel: 'Резюме · инженер АСУ ТП',
     university: 'Уральский государственный горный университет',
     universityShort: 'УГГУ',
@@ -279,7 +279,7 @@ window.SITE = {
           images: [
             { src: 'electrical-fuel.webp', alt: 'Электрическая принципиальная схема АСУ продуктовой насосной станции', caption: 'Схема автоматизации и электрическая принципиальная схема' },
           ],
-          links: [{ label: 'Скачать комплект схем · PDF', href: 'files/diagram/ГСМ_Электросхемы_V0.9.1.pdf', kind: 'pdf' }],
+          links: [{ label: 'Скачать комплект схем · PDF', href: 'files/diagram/ГСМ_ЭлектроСхемы_V0.9.1.pdf', kind: 'pdf' }],
         },
         {
           title: 'АСУ насосов зумпфа №1',

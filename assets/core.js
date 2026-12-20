@@ -265,7 +265,7 @@
       var alt = image.alt || '';
       var caption = image.caption ? '<figcaption>' + escapeHtml(image.caption) + '</figcaption>' : '';
       return '<figure class="case-item__figure">' +
-        '<a class="case-item__shot" href="' + escapeHtml(src) + '" target="_blank" rel="noopener noreferrer" aria-label="Открыть изображение в новой вкладке: ' + escapeHtml(alt) + '">' +
+        '<a class="case-item__shot" href="' + escapeHtml(src) + '" target="_blank" rel="noopener noreferrer" data-gallery-shot aria-haspopup="dialog" aria-label="Открыть изображение в галерее: ' + escapeHtml(alt) + '">' +
           '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async">' +
         '</a>' + caption + '</figure>';
     }).join('');
@@ -303,6 +303,7 @@
     dialog.id = 'case-dialog';
     dialog.setAttribute('aria-labelledby', 'case-dialog-title');
     dialog.dataset.media = data.media || 'screens';
+    dialog.dataset.caseId = data.id;
     dialog.innerHTML =
       '<article class="case-dialog__panel">' +
         '<header class="case-dialog__top">' +
@@ -395,6 +396,282 @@
         window.requestAnimationFrame(function () { openCase(requested, null); });
       }
     } catch (err) { /* ignore */ }
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Попап «Открытые проекты»: карточка в подразделе 05 открывает окно      */
+  /* с четырьмя GitHub-проектами; разметка окна статична в index.html.      */
+  /* ---------------------------------------------------------------------- */
+  function initProjects() {
+    var dialog = $('#projects-dialog');
+    var openers = $$('[data-projects-open]');
+    if (!dialog || !openers.length || typeof dialog.showModal !== 'function') return;
+    var lastTrigger = null;
+
+    function openProjects(trigger) {
+      lastTrigger = trigger || null;
+      closeMenu();
+      html.classList.add('dialog-open');
+      if (!dialog.open) dialog.showModal();
+      var scroller = $('.case-dialog__scroll', dialog);
+      if (scroller) scroller.scrollTop = 0;
+    }
+
+    function closeProjects() {
+      if (dialog.open) dialog.close();
+    }
+
+    openers.forEach(function (opener) {
+      opener.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openProjects(opener);
+      });
+    });
+
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) { closeProjects(); return; }
+      if (event.target.closest('[data-projects-close]')) closeProjects();
+    });
+
+    dialog.addEventListener('close', function () {
+      html.classList.remove('dialog-open');
+      try {
+        var url = new URL(window.location.href);
+        if (url.searchParams.has('projects')) {
+          url.searchParams.delete('projects');
+          window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        }
+      } catch (err) { /* ignore */ }
+      if (lastTrigger && doc.body.contains(lastTrigger)) {
+        try { lastTrigger.focus({ preventScroll: true }); } catch (err) { lastTrigger.focus(); }
+      }
+    });
+
+    // Прямая ссылка на попап: ?projects=1
+    try {
+      if (new URLSearchParams(window.location.search).has('projects')) {
+        window.requestAnimationFrame(function () { openProjects(null); });
+      }
+    } catch (err) { /* ignore */ }
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Gallery: все изображения кейса в модальном окне с листанием           */
+  /* ---------------------------------------------------------------------- */
+  function initGallery() {
+    var PREV_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>';
+    var NEXT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>';
+
+    var dialog = null;
+    var parts = null;
+    var trigger = null;
+    var slides = [];
+    var index = 0;
+    var activeThumb = null;
+
+    function pad2(value) { return value < 10 ? '0' + value : String(value); }
+
+    function slidesFor(id) {
+      var data = CASES.filter(function (c) { return c.id === id; })[0];
+      var out = [];
+      if (!data) return { data: null, slides: out };
+      (data.items || []).forEach(function (item) {
+        (item.images || []).forEach(function (img) {
+          if (!img || !img.src) return;
+          out.push({
+            src: assetUrl(img.src),
+            alt: img.alt || item.title || data.cardTitle || '',
+            item: item.title || '',
+            caption: img.caption || ''
+          });
+        });
+      });
+      return { data: data, slides: out };
+    }
+
+    // Галерея открывается только из диалога кейса: по клику на любое изображение внутри попапа.
+    doc.addEventListener('click', function (event) {
+      var shot = event.target.closest('.case-dialog[open] .case-item__shot');
+      if (!shot) return;
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var caseDialog = shot.closest('.case-dialog[open]');
+      var info = slidesFor(caseDialog.getAttribute('data-case-id'));
+      if (!info.data || !info.slides.length) return;
+      var shots = $$('.case-item__shot', caseDialog);
+      var startAt = shots.indexOf(shot);
+      event.preventDefault();
+      openGallery(shot, info, startAt < 0 ? 0 : startAt);
+    });
+
+    function buildDialog() {
+      var dlg = doc.createElement('dialog');
+      dlg.className = 'gallery-dialog';
+      dlg.id = 'gallery-dialog';
+      dlg.setAttribute('aria-labelledby', 'gallery-dialog-title');
+      dlg.innerHTML =
+        '<div class="gallery__shell">' +
+          '<header class="gallery__top">' +
+            '<div class="gallery__intro">' +
+              '<p class="gallery__eyebrow"><span data-gallery-eyebrow></span><span class="gallery__eyebrow-dot" aria-hidden="true"></span><span>Галерея изображений</span></p>' +
+              '<h2 class="gallery__title" id="gallery-dialog-title" data-gallery-title></h2>' +
+            '</div>' +
+            '<div class="gallery__tools">' +
+              '<p class="gallery__counter" role="status" aria-live="polite" aria-atomic="true"><span class="sr-only">Изображение </span><span class="gallery__counter-current" data-gallery-current>01</span><span class="gallery__counter-sep" aria-hidden="true">&nbsp;/&nbsp;</span><span class="sr-only">из </span><span class="gallery__counter-total" data-gallery-total>01</span></p>' +
+              '<button class="gallery__close" type="button" data-gallery-close aria-label="Закрыть галерею">' + CLOSE_ICON + '</button>' +
+            '</div>' +
+          '</header>' +
+          '<div class="gallery__stage">' +
+            '<button class="gallery__nav gallery__nav--prev" type="button" data-gallery-prev aria-label="Предыдущее изображение">' + PREV_ICON + '</button>' +
+            '<figure class="gallery__figure">' +
+              '<div class="gallery__view"><img class="gallery__img" data-gallery-img alt="" decoding="async"></div>' +
+              '<figcaption class="gallery__caption">' +
+                '<span class="gallery__caption-text" data-gallery-caption></span>' +
+                '<span class="gallery__item" data-gallery-item></span>' +
+              '</figcaption>' +
+            '</figure>' +
+            '<button class="gallery__nav gallery__nav--next" type="button" data-gallery-next aria-label="Следующее изображение">' + NEXT_ICON + '</button>' +
+          '</div>' +
+          '<footer class="gallery__bottom">' +
+            '<nav class="gallery__thumbs" data-gallery-thumbs aria-label="Все изображения галереи"></nav>' +
+            '<p class="gallery__hint" aria-hidden="true"><span class="gallery__key">←</span><span class="gallery__key">→</span> листать <span class="gallery__hint-sep">·</span> <span class="gallery__key">Esc</span> закрыть</p>' +
+          '</footer>' +
+        '</div>';
+      parts = {
+        title: $('[data-gallery-title]', dlg),
+        eyebrow: $('[data-gallery-eyebrow]', dlg),
+        current: $('[data-gallery-current]', dlg),
+        total: $('[data-gallery-total]', dlg),
+        img: $('[data-gallery-img]', dlg),
+        item: $('[data-gallery-item]', dlg),
+        caption: $('[data-gallery-caption]', dlg),
+        thumbs: $('[data-gallery-thumbs]', dlg),
+        hint: $('.gallery__hint', dlg)
+      };
+
+      dlg.addEventListener('click', function (event) {
+        if (event.target === dlg) { dlg.close(); return; }
+        if (event.target.closest('[data-gallery-close]')) { dlg.close(); return; }
+        if (event.target.closest('[data-gallery-prev]')) { go(index - 1); return; }
+        if (event.target.closest('[data-gallery-next]')) { go(index + 1); return; }
+        var thumb = event.target.closest('[data-gallery-index]');
+        if (thumb) {
+          go(parseInt(thumb.getAttribute('data-gallery-index'), 10));
+          thumb.focus();
+        }
+      });
+
+      dlg.addEventListener('keydown', function (event) {
+        if (!dlg.open) return;
+        if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
+        else if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
+        else if (event.key === 'Home') { event.preventDefault(); go(0); }
+        else if (event.key === 'End') { event.preventDefault(); go(slides.length - 1); }
+      });
+
+      // Свайп по изображению на тач-экранах: влево — следующее, вправо — предыдущее
+      var touchX = null;
+      var touchY = null;
+      dlg.addEventListener('touchstart', function (event) {
+        touchX = null;
+        if (event.touches.length !== 1 || event.target.closest('.gallery__thumbs')) return;
+        touchX = event.touches[0].clientX;
+        touchY = event.touches[0].clientY;
+      }, { passive: true });
+      dlg.addEventListener('touchend', function (event) {
+        if (touchX === null || !event.changedTouches.length) return;
+        var dx = event.changedTouches[0].clientX - touchX;
+        var dy = event.changedTouches[0].clientY - touchY;
+        touchX = null;
+        if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.4) go(index + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      dlg.addEventListener('close', function () {
+        // Если галерея открыта поверх диалога кейса, блокировку прокрутки не снимаем:
+        // она останется до закрытия самого диалога кейса.
+        if (!doc.querySelector('.case-dialog[open]')) html.classList.remove('dialog-open');
+        if (trigger && doc.body.contains(trigger)) {
+          try { trigger.focus({ preventScroll: true }); } catch (err) { trigger.focus(); }
+        }
+      });
+
+      return dlg;
+    }
+
+    function buildThumbs() {
+      parts.thumbs.innerHTML = '';
+      activeThumb = null;
+      slides.forEach(function (slide, i) {
+        var button = doc.createElement('button');
+        button.type = 'button';
+        button.className = 'gallery__thumb';
+        button.setAttribute('data-gallery-index', i);
+        button.setAttribute('aria-label', 'Показать изображение ' + (i + 1) + ' из ' + slides.length + ': ' + (slide.caption || slide.item || slide.alt));
+        var thumbImg = doc.createElement('img');
+        thumbImg.src = slide.src;
+        thumbImg.alt = '';
+        thumbImg.loading = 'lazy';
+        thumbImg.decoding = 'async';
+        button.appendChild(thumbImg);
+        parts.thumbs.appendChild(button);
+      });
+    }
+
+    function go(next) {
+      if (!slides.length) return;
+      index = ((next % slides.length) + slides.length) % slides.length;
+      var slide = slides[index];
+
+      parts.img.src = slide.src;
+      parts.img.alt = slide.alt || '';
+      parts.img.classList.remove('is-entering');
+      void parts.img.offsetWidth;
+      parts.img.classList.add('is-entering');
+      parts.current.textContent = pad2(index + 1);
+      parts.caption.textContent = slide.caption || '';
+      parts.caption.hidden = !slide.caption;
+      parts.item.textContent = slide.item || '';
+      parts.item.hidden = !slide.item;
+
+      activeThumb = null;
+      $$('.gallery__thumb', parts.thumbs).forEach(function (thumb, i) {
+        var on = i === index;
+        thumb.classList.toggle('is-active', on);
+        if (on) { thumb.setAttribute('aria-current', 'true'); activeThumb = thumb; }
+        else thumb.removeAttribute('aria-current');
+      });
+      if (activeThumb && parts.thumbs.clientWidth) {
+        var left = activeThumb.offsetLeft - (parts.thumbs.clientWidth - activeThumb.offsetWidth) / 2;
+        var max = Math.max(0, parts.thumbs.scrollWidth - parts.thumbs.clientWidth);
+        var target = Math.max(0, Math.min(max, left));
+        if (typeof parts.thumbs.scrollTo === 'function') parts.thumbs.scrollTo({ left: target, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        else parts.thumbs.scrollLeft = target;
+      }
+
+      // Подгружаем соседние кадры, чтобы листание было без задержки
+      [index - 1, index + 1].forEach(function (i) {
+        var neighbor = slides[(i + slides.length) % slides.length];
+        if (neighbor && neighbor !== slide) { var preload = new Image(); preload.src = neighbor.src; }
+      });
+    }
+
+    function openGallery(el, info, startAt) {
+      trigger = el;
+      slides = info.slides;
+      if (!dialog) {
+        dialog = buildDialog();
+        doc.body.appendChild(dialog);
+      }
+      parts.title.textContent = info.data.cardTitle || '';
+      parts.eyebrow.textContent = 'Кейс ' + info.data.num + ' / ' + pad2(CASES.length);
+      parts.total.textContent = pad2(slides.length);
+      buildThumbs();
+      closeMenu();
+      html.classList.add('dialog-open');
+      if (!dialog.open) dialog.showModal();
+      var first = typeof startAt === 'number' && startAt >= 0 ? startAt : 0;
+      go(Math.min(first, slides.length - 1));
+    }
   }
 
   /* ---------------------------------------------------------------------- */
@@ -529,6 +806,8 @@
     initReveal();
     initCounters();
     initDialogs();
+    initProjects();
+    initGallery();
     initCopy();
     initYear();
     initNavActive();

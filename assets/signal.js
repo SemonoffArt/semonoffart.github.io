@@ -259,9 +259,11 @@
       readToken('--amber', '#ffb02e'),
       readToken('--bone', '#efe9dd')
     ];
-    var WIRE_MIN_CONTENT_LEFT = 56;
+    /* Шина идёт справа от центрального блока контента. Отступ считается от
+       правого края мачтхеда (контентной колонки) до оси жгута. */
+    var WIRE_MIN_CONTENT_RIGHT = 56;
     var WIRE_RAIL_GAP = 52;
-    var WIRE_MIN_RAIL_X = 12;
+    var WIRE_MIN_RAIL_RIGHT = 12;
     var state = { built: false, reduced: motionQuery.matches, nodes: [], pulses: [], geom: null };
     var ticking = false;
     var rebuildTimer = null;
@@ -367,12 +369,16 @@
         var rail = badge.closest('.masthead__rail') || badge.parentNode;
         var section = badge.closest('section');
         var o = offsetIn(badge, document.body);
+        /* Правый край мачтхеда берём по фактическому rect (без rounding
+           offsetLeft/offsetWidth), чтобы порог показа шины был точным. */
+        var railRect = rail.getBoundingClientRect();
         nodes.push({
           badge: badge,
           rail: rail,
           sectionId: section ? section.id : '',
           index: index + 1,
           x: o.x,
+          railRight: railRect.right + (window.scrollX || window.pageXOffset || 0),
           y: o.y + badge.offsetHeight / 2,
           top: o.y,
           bottom: o.y + badge.offsetHeight,
@@ -382,10 +388,11 @@
         });
       });
 
-      var contentLeft = Math.min.apply(null, nodes.map(function (n) { return n.x; }));
-      /* Если слева от контента мало места, провода не показываем вовсе:
+      var contentRight = Math.max.apply(null, nodes.map(function (n) { return n.railRight; }));
+      var rightSpace = W - contentRight;
+      /* Если справа от контента мало места, провода не показываем вовсе:
          на узких окнах они неизбежно прижались бы к блокам. */
-      if (contentLeft < WIRE_MIN_CONTENT_LEFT) {
+      if (rightSpace < WIRE_MIN_CONTENT_RIGHT) {
         bus.hidden = true;
         bus.setAttribute('data-visible', 'false');
         bus.setAttribute('data-ready', 'true');
@@ -394,7 +401,7 @@
       }
       bus.hidden = false;
       bus.setAttribute('data-visible', 'true');
-      var railX = Math.max(WIRE_MIN_RAIL_X, contentLeft - WIRE_RAIL_GAP);
+      var railX = Math.min(W - WIRE_MIN_RAIL_RIGHT, contentRight + WIRE_RAIL_GAP);
       var startY = nodes[0].y - 28;
       var last = nodes[nodes.length - 1];
       var endSection = last.rail.closest('section');
@@ -406,7 +413,7 @@
       var cycle = vh + margin * 2;
       var liveRadius = 23;
 
-      state.geom = { W: W, docH: docH, railX: railX, startY: startY, endY: endY, offsets: offsets, vh: vh, margin: margin, cycle: cycle };
+      state.geom = { W: W, docH: docH, railX: railX, contentRight: contentRight, startY: startY, endY: endY, offsets: offsets, vh: vh, margin: margin, cycle: cycle };
 
       var svg = makeSvg('svg', {
         'class': 'wirebus__svg',
@@ -447,10 +454,14 @@
       svg.appendChild(makeCap(startY));
       svg.appendChild(makeCap(endY));
 
-      /* Отводы к номерным знакам разделов. */
+      /* Отводы от правой шины к правому краю контентной колонки на высоте
+         номерных знаков разделов (сами знаки остаются слева и загораются
+         синхронно). Кончик отвода не доходит 8 px до правого края контента,
+         чтобы не упираться в правые подписи мачтхеда. */
       var stubs = makeSvg('g', { 'class': 'wb-stubs' });
+      var stubEndX = contentRight + 8;
       nodes.forEach(function (node) {
-        var d = 'M ' + r2(railX) + ' ' + r2(node.y) + ' L ' + r2(node.x + 1) + ' ' + r2(node.y);
+        var d = 'M ' + r2(railX) + ' ' + r2(node.y) + ' L ' + r2(stubEndX) + ' ' + r2(node.y);
         stubs.appendChild(makeSvg('path', { 'class': 'wb-stub wb-stub--casing', d: d, 'stroke-width': 4 }));
         node.stubCore = makeSvg('path', { 'class': 'wb-stub wb-stub--core', d: d, 'stroke-width': 1.6 });
         stubs.appendChild(node.stubCore);
