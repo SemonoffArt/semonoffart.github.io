@@ -1,3 +1,1333 @@
----
-layout: default
----
+<!doctype html>
+<!-- Основная страница сайта. Тема «Промышленный сигнал» (выбранный концепт C),
+     перенесена в корневую сборку. -->
+<html lang="ru" data-root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Артемий Семёнов — ведущий инженер АСУ ТП, Екатеринбург</title>
+  <meta name="description" content="Артемий Семёнов — ведущий инженер АСУ ТП из Екатеринбурга. 20+ лет: КИП, ПЛК, промышленные сети, HMI/SCADA, Python, документация. Кейсы, опыт, стек и контакты.">
+  <meta name="author" content="Артемий Семёнов">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Артемий Семёнов — ведущий инженер АСУ ТП">
+  <meta property="og:description" content="20+ лет создаю АСУ ТП для горнодобывающей и обогатительной отрасли: КИП, ПЛК, промышленные сети, HMI/SCADA, Python. Кейсы, опыт, стек и контакты.">
+  <meta name="theme-color" content="#efe9dd">
+  <meta name="color-scheme" content="light">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/img/granit-main.webp" type="image/webp">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/core.css">
+  <link rel="stylesheet" href="assets/case-dialog.css">
+  <link rel="stylesheet" href="assets/signal.css">
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108786064', 'ym');
+
+    ym(108786064, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/108786064" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+
+  <!-- ====================================================================
+       ШАПКА
+       ==================================================================== -->
+  <header class="site-header" data-header>
+    <div class="site-header__inner shell">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" focusable="false">
+            <rect width="44" height="44" fill="#ff5a1f"/>
+            <rect x="18" y="7" width="8" height="8" rx="2" fill="#141410"/>
+            <rect x="18" y="17" width="8" height="8" rx="2" fill="#141410" opacity=".58"/>
+            <rect x="18" y="27" width="8" height="8" rx="2" fill="#141410" opacity=".32"/>
+            <rect x="14" y="38" width="16" height="2" fill="#141410"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Семёнов</span>
+          <span class="brand__role">Инженер АСУ ТП</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="site-nav" data-nav aria-label="Основная навигация">
+        <ol class="nav__list">
+          <li><a class="nav__link" href="#about"><span class="nav__idx" aria-hidden="true">01</span>Подход</a></li>
+          <li><a class="nav__link" href="#competencies"><span class="nav__idx" aria-hidden="true">02</span>Компетенции</a></li>
+          <li><a class="nav__link" href="#cases"><span class="nav__idx" aria-hidden="true">03</span>Кейсы</a></li>
+          <li><a class="nav__link" href="#experience"><span class="nav__idx" aria-hidden="true">04</span>Опыт</a></li>
+          <li><a class="nav__link" href="#stack"><span class="nav__idx" aria-hidden="true">05</span>Стек</a></li>
+          <li><a class="nav__link" href="#education"><span class="nav__idx" aria-hidden="true">06</span>Образование</a></li>
+          <li><a class="nav__link" href="#contact"><span class="nav__idx" aria-hidden="true">07</span>Контакты</a></li>
+        </ol>
+        <div class="nav__extra">
+          <p class="nav__extra-label">Прямая связь</p>
+          <a class="nav__extra-mail" href="mailto:semonoff@gmail.com">semonoff@gmail.com</a>
+          <div class="nav__extra-actions">
+            <a class="btn btn--orange btn--md" href="files/Резюме Инженер АСУ ТП Семёнов А А.pdf" download>
+              <span>Скачать резюме</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            </a>
+            <a class="nav__extra-link" href="https://t.me/Semonoff" target="_blank" rel="noopener noreferrer">
+              Telegram · @Semonoff
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <p class="nav__extra-meta">Екатеринбург · Россия · с 2000 года</p>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__resume" href="files/Резюме Инженер АСУ ТП Семёнов А А.pdf" download aria-label="Скачать резюме в PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          <span>Резюме</span>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+          <span class="menu-toggle__label" aria-hidden="true">Меню</span>
+          <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ==================================================================
+         HERO
+         ================================================================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__frame shell">
+        <div class="hero__copy">
+          <p class="hero__eyebrow hero-anim" style="--ha:.05s">
+            <span>Портфолио инженера</span>
+            <span class="hero__eyebrow-sep" aria-hidden="true"></span>
+            <span>Екатеринбург · с 2000 года</span>
+          </p>
+
+          <p class="hero__who hero-anim" style="--ha:.12s">
+            <span class="hero__name">Артемий Семёнов</span>
+            <span class="hero__role">Ведущий инженер АСУ ТП</span>
+          </p>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line"><span class="hero__line-in">Автоматика,</span></span>
+            <span class="hero__line"><span class="hero__line-in">которая</span></span>
+            <span class="hero__line hero__line--mark"><span class="hero__line-in">работает.</span></span>
+          </h1>
+
+          <p class="hero__lead hero-anim" style="--ha:.52s">
+            20+ лет создаю АСУ ТП для горнодобывающей и обогатительной отрасли — от датчика в поле до отчёта наверху. Веду полный цикл: обследование, проект, ПО, ПНР, документация и обучение операторов.
+          </p>
+
+          <div class="hero__actions hero-anim" style="--ha:.62s">
+            <a class="btn btn--ink btn--lg" href="#cases">
+              <span>Смотреть кейсы</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="files/Резюме Инженер АСУ ТП Семёнов А А.pdf" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+              <span>Скачать резюме</span>
+              <span class="btn__meta">PDF</span>
+            </a>
+          </div>
+
+          <p class="hero__note hero-anim" style="--ha:.72s">
+            <span class="lamp-dot lamp-dot--green" aria-hidden="true"></span>
+            Полный цикл: обследование / проект / ПО / ПНР / документация и обучение
+          </p>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__stage">
+            <div class="hero__panel" aria-hidden="true"></div>
+
+            <div class="tower" data-tower aria-hidden="true">
+              <span class="tower__cap"></span>
+              <div class="tower__body">
+                <span class="tower__lamp tower__lamp--red" data-lamp="red"></span>
+                <span class="tower__lamp tower__lamp--amber" data-lamp="amber"></span>
+                <span class="tower__lamp tower__lamp--green is-on" data-lamp="green"></span>
+              </div>
+              <span class="tower__base"></span>
+              <span class="tower__stem"></span>
+              <span class="tower__mount"></span>
+            </div>
+
+            <figure class="hero__monitor">
+              <div class="hero__monitor-bar" aria-hidden="true">
+                <span class="hero__monitor-dots"><i></i><i></i><i></i></span>
+                <span class="hero__monitor-title">АРМ оператора · CIMPLICITY</span>
+              </div>
+              <div class="hero__screen">
+                <img src="assets/img/granit-main.webp" width="1600" height="900"
+                     alt="Мнемосхема «Технологическая стадия 1,2» дробильно-сортировочного завода «Гранит» в SCADA CIMPLICITY"
+                     decoding="async" fetchpriority="high">
+              </div>
+            </figure>
+
+            <div class="stamp" role="img" aria-label="Штамп: 20+ лет в АСУ ТП, с 2000 года">
+              <svg viewBox="0 0 180 180" aria-hidden="true" focusable="false">
+                <defs>
+                  <path id="stamp-arc" d="M90,90 m-67,0 a67,67 0 1,1 134,0 a67,67 0 1,1 -134,0"/>
+                </defs>
+                <circle cx="90" cy="90" r="86" fill="#efe9dd" stroke="#141410" stroke-width="2.6"/>
+                <circle cx="90" cy="90" r="79" fill="none" stroke="#141410" stroke-width="1.1"/>
+                <circle cx="90" cy="90" r="56" fill="none" stroke="#141410" stroke-width="1" stroke-dasharray="1.5 5" stroke-linecap="round"/>
+                <text class="stamp__arc">
+                  <textPath href="#stamp-arc" startOffset="0" textLength="418" lengthAdjust="spacing">20+ ЛЕТ В АСУ ТП • С 2000 ГОДА • 20+ ЛЕТ В АСУ ТП • С 2000 ГОДА •</textPath>
+                </text>
+                <text x="90" y="91" text-anchor="middle" class="stamp__big">20+</text>
+                <rect x="63" y="100" width="54" height="2.4" fill="#ff5a1f"/>
+                <text x="90" y="117" text-anchor="middle" class="stamp__sub">ЛЕТ В АСУ ТП</text>
+              </svg>
+            </div>
+
+            <div class="hero__plate" aria-hidden="true">
+              <span class="rivet rivet--tl"></span>
+              <span class="rivet rivet--tr"></span>
+              <span class="rivet rivet--bl"></span>
+              <span class="rivet rivet--br"></span>
+              <span class="hero__plate-name">А. Семёнов</span>
+              <span class="hero__plate-role">Ведущий инженер АСУ ТП · Екатеринбург</span>
+            </div>
+
+            <div class="hero__tag" data-signal-tag data-state="green" aria-hidden="true">
+              <span class="hero__tag-label">Сигнал</span>
+              <span class="hero__tag-value" data-signal-status>Норма</span>
+              <i class="hero__tag-lamp"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__stats shell" data-reveal="fade">
+        <div class="stat">
+          <p class="stat__value"><span data-count="20" data-count-suffix="+" data-count-duration="1600">20+</span></p>
+          <p class="stat__label">лет в промышленной автоматизации</p>
+        </div>
+        <div class="stat">
+          <p class="stat__value"><span data-count="6" data-count-prefix="0" data-count-duration="1200">06</span></p>
+          <p class="stat__label">направлений в избранных кейсах</p>
+        </div>
+        <div class="stat">
+          <p class="stat__value"><span data-count="4" data-count-prefix="0" data-count-duration="1100">04</span></p>
+          <p class="stat__label">ключевые компетенции</p>
+        </div>
+        <div class="stat">
+          <p class="stat__value"><span data-count="3" data-count-prefix="0" data-count-duration="1100">03</span></p>
+          <p class="stat__label">золотоизвлекательные фабрики</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бегущая строка -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>КИП</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>ПЛК</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>Промышленные сети</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>HMI / SCADA</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>Python</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>ПНР</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>Проектирование</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>Документация</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>КИП</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>ПЛК</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>Промышленные сети</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>HMI / SCADA</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>Python</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>ПНР</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>Проектирование</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+          <span>Документация</span>
+          <svg class="marquee__star" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         01 · О СЕБЕ
+         ================================================================== -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="shell">
+        <header class="masthead" data-reveal>
+          <div class="masthead__rail">
+            <span class="masthead__index" aria-hidden="true">01</span>
+            <span class="masthead__label">О себе</span>
+            <span class="masthead__rule" aria-hidden="true"></span>
+            <span class="masthead__meta">Подход к работе</span>
+          </div>
+          <h2 class="masthead__title" id="about-title">Сначала процесс.<br class="br-wide"> Потом код.</h2>
+          <p class="masthead__lead">20+ лет создаю АСУ ТП и довожу их до устойчивой работы. Горнодобывающая и обогатительная отрасль: от обследования процесса и проекта до ПО, пусконаладки, документации и обучения операторов.</p>
+        </header>
+
+        <div class="about__top">
+          <div class="about__intro" data-reveal>
+            <p class="about__overline"><span class="lamp-dot lamp-dot--green" aria-hidden="true"></span>20+ лет в профессии</p>
+            <p class="about__statement">Понимаю технологию, а не только контроллер. Решение начинается с обследования и вопросов к производству — поэтому система получается рабочей, а не просто собранной.</p>
+            <p class="about__text">Проектирую нижний, средний и верхний уровни как один контур: датчик, ПЛК, сеть, HMI и отчётность должны работать вместе. Запуск — не финиш: довожу объект до режима, остаюсь рядом с производством, пишу документацию для смены и сервиса.</p>
+            <dl class="about__facts">
+              <div><dt>Отрасль</dt><dd>Горнодобывающая и обогатительная</dd></div>
+              <div><dt>География</dt><dd>Екатеринбург · Россия</dd></div>
+              <div><dt>В профессии</dt><dd>с 2000 года</dd></div>
+            </dl>
+          </div>
+
+          <div class="about__aside" data-reveal>
+          <aside class="badge" aria-label="Удостоверение инженера: Семёнов Артемий Александрович, ведущий инженер АСУ ТП, Екатеринбург">
+            <span class="badge__slot" aria-hidden="true"></span>
+            <div class="badge__head">
+              <span>Удостоверение инженера</span>
+              <span>АСУ ТП</span>
+            </div>
+            <div class="badge__main">
+              <div class="badge__photo">
+                <img src="assets/img/avatar.webp" width="256" height="256"
+                     alt="Иллюстрированный аватар Артемия Семёнова: инженер в белой каске и защитных очках"
+                     loading="lazy" decoding="async">
+              </div>
+              <div class="badge__who">
+                <p class="badge__surname">Семёнов</p>
+                <p class="badge__given">Артемий<br>Александрович</p>
+                <p class="badge__role">Ведущий инженер АСУ ТП</p>
+              </div>
+            </div>
+            <dl class="badge__meta">
+              <div><dt>Город</dt><dd>Екатеринбург</dd></div>
+              <div><dt>В профессии</dt><dd>с 2000 года</dd></div>
+            </dl>
+            <div class="badge__strip" aria-hidden="true">
+              <span class="badge__bars"></span>
+              <span>АСУ ТП · 20+ ЛЕТ</span>
+            </div>
+          </aside>
+          </div>
+        </div>
+
+        <div class="cycle" data-reveal>
+          <div class="cycle__head">
+            <p class="cycle__kicker"><span class="lamp-dot lamp-dot--green" aria-hidden="true"></span>Полный цикл работ</p>
+            <p class="cycle__meta">5 этапов · один контур ответственности</p>
+          </div>
+          <ol class="cycle__steps">
+            <li class="cycle__step">
+              <span class="cycle__num" aria-hidden="true">01</span>
+              <span class="cycle__name">Обследование</span>
+              <span class="cycle__desc">процесс и требования</span>
+            </li>
+            <li class="cycle__step">
+              <span class="cycle__num" aria-hidden="true">02</span>
+              <span class="cycle__name">Проект</span>
+              <span class="cycle__desc">схемы и решения</span>
+            </li>
+            <li class="cycle__step">
+              <span class="cycle__num" aria-hidden="true">03</span>
+              <span class="cycle__name">ПО</span>
+              <span class="cycle__desc">алгоритмы и интеграция</span>
+            </li>
+            <li class="cycle__step">
+              <span class="cycle__num" aria-hidden="true">04</span>
+              <span class="cycle__name">ПНР</span>
+              <span class="cycle__desc">монтаж и запуск</span>
+            </li>
+            <li class="cycle__step">
+              <span class="cycle__num" aria-hidden="true">05</span>
+              <span class="cycle__name">Документация и обучение</span>
+              <span class="cycle__desc">инструкции и смена</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="principles-wrap">
+          <div class="principles-head" data-reveal>
+            <p class="principles-kicker">Принципы <span aria-hidden="true">/ 04</span></p>
+            <p class="principles-title">Четыре правила работы</p>
+          </div>
+          <ol class="principles" data-stagger>
+            <li class="principle" data-reveal>
+              <span class="principle__num" aria-hidden="true">01</span>
+              <h3 class="principle__title">Сначала процесс — потом код</h3>
+              <p class="principle__text">Понимаю технологию, а не только контроллер. Решение начинается с обследования и вопросов к производству.</p>
+            </li>
+            <li class="principle" data-reveal>
+              <span class="principle__num" aria-hidden="true">02</span>
+              <h3 class="principle__title">Система важнее шкафа</h3>
+              <p class="principle__text">Датчик, ПЛК, сеть, HMI и отчётность — один контур. Проектирую так, чтобы уровни работали вместе.</p>
+            </li>
+            <li class="principle" data-reveal>
+              <span class="principle__num" aria-hidden="true">03</span>
+              <h3 class="principle__title">Запуск — не финиш</h3>
+              <p class="principle__text">Довожу объект до режима и остаюсь рядом: диагностика, изменения, обучение операторов, документация.</p>
+            </li>
+            <li class="principle" data-reveal>
+              <span class="principle__num" aria-hidden="true">04</span>
+              <h3 class="principle__title">Документация — часть системы</h3>
+              <p class="principle__text">Руководства и схемы пишу для людей. По ним должны работать смена, сервис и следующий инженер.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         02 · КОМПЕТЕНЦИИ
+         ================================================================== -->
+    <section class="section competencies" id="competencies" aria-labelledby="competencies-title">
+      <div class="shell">
+        <header class="masthead" data-reveal>
+          <div class="masthead__rail">
+            <span class="masthead__index" aria-hidden="true">02</span>
+            <span class="masthead__label">Компетенции</span>
+            <span class="masthead__rule" aria-hidden="true"></span>
+            <span class="masthead__meta">4 модуля · один контур</span>
+          </div>
+          <h2 class="masthead__title" id="competencies-title">Четыре уровня.<br class="br-wide"> Один контур.</h2>
+          <p class="masthead__lead">От датчика в поле до данных наверху. Четыре уровня, которые проектирую как один контур: каждый важен сам по себе и все работают вместе.</p>
+        </header>
+
+        <div class="modules" data-stagger>
+          <article class="module module--kip module--dark" data-module data-reveal aria-labelledby="module-kip-title">
+            <header class="module__top">
+              <span class="module__num" aria-hidden="true">01</span>
+              <span class="module__label">Полевой уровень</span>
+              <span class="module__status" aria-hidden="true">
+                <span class="module__state module__state--idle">Ожидание</span>
+                <span class="module__state module__state--live">Сигнал есть</span>
+                <i class="module__lamp"></i>
+              </span>
+            </header>
+            <div class="module__hero">
+              <span class="module__abbr" aria-hidden="true">КИП</span>
+              <span class="module__icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="13.5"/><path d="M20 20l6.5-7"/><circle cx="20" cy="20" r="1.8" fill="currentColor" stroke="none"/><path d="M20 3.5v3M36.5 20h-3M20 36.5v-3M3.5 20h3M8.3 8.3l2.1 2.1M31.7 8.3l-2.1 2.1M8.3 31.7l2.1-2.1M31.7 31.7l-2.1-2.1"/></svg>
+              </span>
+            </div>
+            <h3 class="module__title" id="module-kip-title">КИП и исполнительные механизмы</h3>
+            <p class="module__text">Настраиваю датчики, приборы и частотные приводы, чтобы сигнал с поля был достоверным, а оборудование — управляемым.</p>
+            <ul class="module__points">
+              <li>КИП: подбор, настройка, диагностика</li>
+              <li>Частотные приводы: ABB ACS, Schneider Altivar ATV, INVT Goodrive</li>
+              <li>Устройства плавного пуска и защиты: SIMOCODE</li>
+              <li>Монтаж, ПНР и шефмонтаж на объекте</li>
+            </ul>
+          </article>
+
+          <article class="module module--plc module--light" data-module data-reveal aria-labelledby="module-plc-title">
+            <header class="module__top">
+              <span class="module__num" aria-hidden="true">02</span>
+              <span class="module__label">Логика</span>
+              <span class="module__status" aria-hidden="true">
+                <span class="module__state module__state--idle">Ожидание</span>
+                <span class="module__state module__state--live">Сигнал есть</span>
+                <i class="module__lamp"></i>
+              </span>
+            </header>
+            <div class="module__hero">
+              <span class="module__abbr" aria-hidden="true">ПЛК</span>
+              <span class="module__icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" focusable="false"><rect x="4" y="8" width="32" height="24" rx="1.5"/><path d="M11 8v24M17 8v24M23 8v24M29 8v24"/><circle cx="7.5" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="7.5" cy="17" r="1.1" fill="currentColor" stroke="none"/><path d="M31 29h3M31 33h3M6 33h6"/></svg>
+              </span>
+            </div>
+            <h3 class="module__title" id="module-plc-title">ПЛК и прикладные алгоритмы</h3>
+            <p class="module__text">Программирую контроллеры разных производителей и пишу логику, которую можно проверить, сопровождать и масштабировать.</p>
+            <ul class="module__points">
+              <li>Siemens S7-1500 / S7-400: TIA Portal, STEP 7, WinCC</li>
+              <li>Allen-Bradley, RSLogix 5000, FactoryTalk; GE Fanuc, Proficy</li>
+              <li>ОВЕН, CODESYS, Mitsubishi FX, Weintek, METSO, ACESYS</li>
+              <li>МЭК 61131-3: LD, FBD, IL, STL, ST</li>
+            </ul>
+          </article>
+
+          <article class="module module--net module--light" data-module data-reveal aria-labelledby="module-net-title">
+            <header class="module__top">
+              <span class="module__num" aria-hidden="true">03</span>
+              <span class="module__label">Связь</span>
+              <span class="module__status" aria-hidden="true">
+                <span class="module__state module__state--idle">Ожидание</span>
+                <span class="module__state module__state--live">Сигнал есть</span>
+                <i class="module__lamp"></i>
+              </span>
+            </header>
+            <div class="module__hero">
+              <span class="module__abbr" aria-hidden="true">Сети</span>
+              <span class="module__icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="8" r="4"/><circle cx="8" cy="31" r="4"/><circle cx="32" cy="31" r="4"/><path d="M18 11.6 10 27.4M22 11.6l8 15.8M12 31h16"/></svg>
+              </span>
+            </div>
+            <h3 class="module__title" id="module-net-title">Промышленные сети и обмен данными</h3>
+            <p class="module__text">Собираю связность объекта: от полевой шины до обмена с верхним уровнем и внешними сервисами.</p>
+            <ul class="module__points">
+              <li>Ethernet, TCP/IP</li>
+              <li>PROFINET, PROFIBUS</li>
+              <li>Modbus, RS-485</li>
+              <li>Обмен ПЛК ↔ SCADA ↔ базы данных и сервисы</li>
+            </ul>
+          </article>
+
+          <article class="module module--hmi module--orange" data-module data-reveal aria-labelledby="module-hmi-title">
+            <header class="module__top">
+              <span class="module__num" aria-hidden="true">04</span>
+              <span class="module__label">Интерфейс</span>
+              <span class="module__status" aria-hidden="true">
+                <span class="module__state module__state--idle">Ожидание</span>
+                <span class="module__state module__state--live">Сигнал есть</span>
+                <i class="module__lamp"></i>
+              </span>
+            </header>
+            <div class="module__hero">
+              <span class="module__abbr module__abbr--long" aria-hidden="true">HMI / SCADA</span>
+              <span class="module__icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" focusable="false"><rect x="4" y="6" width="32" height="22" rx="1.5"/><path d="M14 35h12M20 28v7"/><path d="m9.5 21 5-5 4 4 7-8"/><circle cx="25.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+              </span>
+            </div>
+            <h3 class="module__title" id="module-hmi-title">HMI, SCADA и данные для решений</h3>
+            <p class="module__text">Делаю интерфейсы, в которых видно состояние процесса, и собираю данные так, чтобы ими можно было пользоваться.</p>
+            <ul class="module__points">
+              <li>WinCC, Proficy CIMPLICITY, FactoryTalk, PCVue, FLS ECS8</li>
+              <li>Панели оператора Siemens: OP MP-277, OP KT-700 Basic, Weintek</li>
+              <li>Python, MS SQL, InfluxDB, Grafana, Zabbix</li>
+              <li>Отчёты, тренды, визуализация и диспетчеризация</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         03 · КЕЙСЫ
+         ================================================================== -->
+    <section class="section cases" id="cases" aria-labelledby="cases-title">
+      <div class="shell">
+        <header class="masthead" data-reveal>
+          <div class="masthead__rail">
+            <span class="masthead__index" aria-hidden="true">03</span>
+            <span class="masthead__label">Избранные кейсы</span>
+            <span class="masthead__rule" aria-hidden="true"></span>
+            <span class="masthead__meta">6 направлений</span>
+          </div>
+          <h2 class="masthead__title" id="cases-title">Шесть кейсов.<br class="br-wide"> От поля до отчёта.</h2>
+          <p class="masthead__lead">Реальные объекты и инструменты: мнемосхемы, логика ПЛК, Python-утилиты, электросхемы, руководства и аналитика. Откройте карточку — внутри галерея, детали и ссылки.</p>
+        </header>
+
+        <div class="cases__list">
+          <!-- 01 -->
+          <a class="case-card" href="?case=hmi" data-case="hmi" data-reveal>
+            <div class="case-card__body">
+              <div class="case-card__meta">
+                <span class="case-card__num" aria-hidden="true">01</span>
+                <div class="case-card__meta-col">
+                  <span class="case-card__kicker">HMI / SCADA</span>
+                  <span class="case-card__spec">5 АСУ · CIMPLICITY · панели Siemens</span>
+                </div>
+              </div>
+              <h3 class="case-card__title" id="case-hmi-title">«Гранит» и ещё 4 АСУ</h3>
+              <p class="case-card__summary">Мнемосхемы, по которым оператор ведёт процесс: «Гранит», «Белая гора», «Кубака», АДР и измельчение.</p>
+              <div class="case-card__foot">
+                <ul class="case-card__tags" aria-label="Теги кейса">
+                  <li>CIMPLICITY</li><li>Siemens</li><li>HMI</li>
+                </ul>
+                <span class="case-card__cta">
+                  <span>Открыть кейс</span>
+                  <span class="case-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="case-card__media">
+              <div class="case-card__frame">
+                <div class="case-card__bar" aria-hidden="true">
+                  <span class="case-card__bar-dots"><i></i><i></i><i></i></span>
+                  <span class="case-card__bar-title">Кейс 01 · SCADA CIMPLICITY</span>
+                  <span class="case-card__bar-type">Экран</span>
+                </div>
+                <div class="case-card__viewport">
+                  <div class="case-card__shift" data-parallax>
+                    <img class="case-card__img" src="assets/img/granit-main.webp" width="1600" height="900"
+                         alt="Мнемосхема «Технологическая стадия 1,2» дробильно-сортировочного завода «Гранит» в SCADA CIMPLICITY"
+                         loading="lazy" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 02 -->
+          <a class="case-card case-card--flip" href="?case=plc" data-case="plc" data-reveal>
+            <div class="case-card__body">
+              <div class="case-card__meta">
+                <span class="case-card__num" aria-hidden="true">02</span>
+                <div class="case-card__meta-col">
+                  <span class="case-card__kicker">ПЛК / TIA Portal</span>
+                  <span class="case-card__spec">Siemens S7-1500 · S7-400 · TIA Portal</span>
+                </div>
+              </div>
+              <h3 class="case-card__title" id="case-plc-title">«ККД»: логика на S7-1500</h3>
+              <p class="case-card__summary">АСУ корпуса крупного дробления и прикладные алгоритмы для Siemens S7-1500 и S7-400.</p>
+              <div class="case-card__foot">
+                <ul class="case-card__tags" aria-label="Теги кейса">
+                  <li>S7-1500</li><li>TIA Portal</li><li>STEP 7</li>
+                </ul>
+                <span class="case-card__cta">
+                  <span>Открыть кейс</span>
+                  <span class="case-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="case-card__media">
+              <div class="case-card__frame">
+                <div class="case-card__bar" aria-hidden="true">
+                  <span class="case-card__bar-dots"><i></i><i></i><i></i></span>
+                  <span class="case-card__bar-title">Кейс 02 · АРМ ККД-2</span>
+                  <span class="case-card__bar-type">Экран</span>
+                </div>
+                <div class="case-card__viewport">
+                  <div class="case-card__shift" data-parallax>
+                    <img class="case-card__img case-card__img--kkd" src="assets/img/kkd-main.webp" width="1600" height="752"
+                         alt="Мнемосхема «ККД-2» — экран АСУ корпуса крупного дробления"
+                         loading="lazy" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 03 -->
+          <a class="case-card" href="?case=python" data-case="python" data-reveal>
+            <div class="case-card__body">
+              <div class="case-card__meta">
+                <span class="case-card__num" aria-hidden="true">03</span>
+                <div class="case-card__meta-col">
+                  <span class="case-card__kicker">Python / автоматизация</span>
+                  <span class="case-card__spec">Python · SNAP7 · Jupyter Lab · MS SQL</span>
+                </div>
+              </div>
+              <h3 class="case-card__title" id="case-python-title">«MH Editor» и инструменты ПНР</h3>
+              <p class="case-card__summary">Редактор моточасов, конвертер трендов, SQL-утилиты и Telegram-бот для быстрого доступа к данным АСУ ТП.</p>
+              <div class="case-card__foot">
+                <ul class="case-card__tags" aria-label="Теги кейса">
+                  <li>Python</li><li>SNAP7</li><li>Tkinter</li>
+                </ul>
+                <span class="case-card__cta">
+                  <span>Открыть кейс</span>
+                  <span class="case-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="case-card__media">
+              <div class="case-card__frame">
+                <div class="case-card__bar" aria-hidden="true">
+                  <span class="case-card__bar-dots"><i></i><i></i><i></i></span>
+                  <span class="case-card__bar-title">Кейс 03 · MH Editor</span>
+                  <span class="case-card__bar-type">Экран</span>
+                </div>
+                <div class="case-card__viewport">
+                  <div class="case-card__shift" data-parallax>
+                    <img class="case-card__img case-card__img--python" src="assets/img/mh-editor.webp" width="798" height="632"
+                         alt="Окно приложения MH Editor — редактора часов технического обслуживания"
+                         loading="lazy" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 04 -->
+          <a class="case-card case-card--flip" href="?case=electrical" data-case="electrical" data-reveal>
+            <div class="case-card__body">
+              <div class="case-card__meta">
+                <span class="case-card__num" aria-hidden="true">04</span>
+                <div class="case-card__meta-col">
+                  <span class="case-card__kicker">Проектирование / шкафы</span>
+                  <span class="case-card__spec">3 комплекта · схемы автоматизации · электрические схемы</span>
+                </div>
+              </div>
+              <h3 class="case-card__title" id="case-electrical-title">Электросхемы и шкафы</h3>
+              <p class="case-card__summary">От схем автоматизации насосных станций до шкафов дистанционного управления вентиляцией.</p>
+              <div class="case-card__foot">
+                <ul class="case-card__tags" aria-label="Теги кейса">
+                  <li>Электросхемы</li><li>Шкафы</li><li>Сигнализация</li>
+                </ul>
+                <span class="case-card__cta">
+                  <span>Открыть кейс</span>
+                  <span class="case-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="case-card__media">
+              <div class="case-card__frame">
+                <div class="case-card__bar" aria-hidden="true">
+                  <span class="case-card__bar-dots"><i></i><i></i><i></i></span>
+                  <span class="case-card__bar-title">Кейс 04 · Схема автоматизации</span>
+                  <span class="case-card__bar-type">Лист</span>
+                </div>
+                <div class="case-card__viewport">
+                  <div class="case-card__shift" data-parallax>
+                    <img class="case-card__img" src="assets/img/electrical-fuel.webp" width="1400" height="991"
+                         alt="Электрическая принципиальная схема АСУ продуктовой насосной станции"
+                         loading="lazy" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 05 -->
+          <a class="case-card case-card--docs" href="?case=docs" data-case="docs" data-reveal>
+            <div class="case-card__body">
+              <div class="case-card__meta">
+                <span class="case-card__num" aria-hidden="true">05</span>
+                <div class="case-card__meta-col">
+                  <span class="case-card__kicker">Документация / оператору</span>
+                  <span class="case-card__spec">5 документов · 250+ страниц · PDF</span>
+                </div>
+              </div>
+              <h3 class="case-card__title" id="case-docs-title">Руководства, по которым работают</h3>
+              <p class="case-card__summary">Пять документов: инструкции оператора АДР и ЗИФ, описание ПО «Гранит» и разбор аварийного останова.</p>
+              <div class="case-card__foot">
+                <ul class="case-card__tags" aria-label="Теги кейса">
+                  <li>Руководства</li><li>Описание ПО</li><li>Отчёт</li>
+                </ul>
+                <span class="case-card__cta">
+                  <span>Открыть кейс</span>
+                  <span class="case-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="case-card__media">
+              <div class="case-card__frame case-card__frame--docs">
+                <div class="case-card__bar" aria-hidden="true">
+                  <span class="case-card__bar-dots"><i></i><i></i><i></i></span>
+                  <span class="case-card__bar-title">Кейс 05 · Руководство оператора АДР</span>
+                  <span class="case-card__bar-type">PDF</span>
+                </div>
+                <div class="case-card__viewport case-card__viewport--docs">
+                  <div class="case-card__paper">
+                    <img class="case-card__img case-card__img--docs" src="assets/img/docs-adr.webp" width="1000" height="1416"
+                         alt="Титульный лист руководства оператора отделения АДР"
+                         loading="lazy" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 06 -->
+          <a class="case-card case-card--flip" href="?case=data" data-case="data" data-reveal>
+            <div class="case-card__body">
+              <div class="case-card__meta">
+                <span class="case-card__num" aria-hidden="true">06</span>
+                <div class="case-card__meta-col">
+                  <span class="case-card__kicker">Данные / Grafana / InfluxDB</span>
+                  <span class="case-card__spec">Grafana · InfluxDB · Python · ESP32</span>
+                </div>
+              </div>
+              <h3 class="case-card__title" id="case-data-title">Производство в понятной картине</h3>
+              <p class="case-card__summary">Отчётность в Grafana, диспетчеризация компрессоров и парник на ESP32 — данные, которые видно вовремя.</p>
+              <div class="case-card__foot">
+                <ul class="case-card__tags" aria-label="Теги кейса">
+                  <li>Grafana</li><li>InfluxDB</li><li>Python</li>
+                </ul>
+                <span class="case-card__cta">
+                  <span>Открыть кейс</span>
+                  <span class="case-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="case-card__media">
+              <div class="case-card__frame">
+                <div class="case-card__bar" aria-hidden="true">
+                  <span class="case-card__bar-dots"><i></i><i></i><i></i></span>
+                  <span class="case-card__bar-title">Кейс 06 · Grafana · отчёты ЗИФ</span>
+                  <span class="case-card__bar-type">Дашборд</span>
+                </div>
+                <div class="case-card__viewport">
+                  <div class="case-card__shift" data-parallax>
+                    <img class="case-card__img case-card__img--data" src="assets/img/grafana-report.webp" width="1280" height="687"
+                         alt="Дашборд Grafana с технологическими отчётами ЗИФ"
+                         loading="lazy" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Открытые проекты на GitHub: семь репозиториев с инструментами и алгоритмами -->
+        <div class="gh-repos" data-reveal>
+          <div class="gh-repos__head">
+            <div class="gh-repos__heading">
+              <p class="gh-repos__kicker"><span class="gh-repos__mark" aria-hidden="true"></span>Open source · GitHub</p>
+              <h3 class="gh-repos__title" id="gh-repos-title">Открытые проекты.</h3>
+            </div>
+            <p class="gh-repos__lead">Инженерные инструменты, алгоритмы и SCADA-утилиты в открытом коде. Часть проектов уже вошла в кейсы выше — здесь можно сразу открыть исходники.</p>
+          </div>
+          <ol class="gh-repos__list" aria-labelledby="gh-repos-title">
+            <li>
+              <a class="gh-repo" href="https://github.com/SemonoffArt/pid_calculator" target="_blank" rel="noopener noreferrer">
+                <span class="gh-repo__num" aria-hidden="true">G01</span>
+                <span class="gh-repo__body">
+                  <span class="gh-repo__top">
+                    <span class="gh-repo__name">PID Calculator</span>
+                    <span class="gh-repo__slug">SemonoffArt / pid_calculator</span>
+                  </span>
+                  <span class="gh-repo__desc">Веб-приложение для идентификации процесса и подбора PID-регулятора по CSV-данным: модели FOPDT и IPDT, 11 методов настройки, симуляция и сравнение. Локально работает на Flask, онлайн — в браузере на Pyodide.</span>
+                  <span class="gh-repo__tags"><span>Python</span><span>Flask</span><span>PID</span><span>Pyodide</span></span>
+                </span>
+                <span class="gh-repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
+              </a>
+            </li>
+            <li>
+              <a class="gh-repo" href="https://github.com/SemonoffArt/ecs8plg" target="_blank" rel="noopener noreferrer">
+                <span class="gh-repo__num" aria-hidden="true">G02</span>
+                <span class="gh-repo__body">
+                  <span class="gh-repo__top">
+                    <span class="gh-repo__name">ECS8 PLG</span>
+                    <span class="gh-repo__slug">SemonoffArt / ecs8plg</span>
+                  </span>
+                  <span class="gh-repo__desc">Плагин для SCADA-системы FLS ECS8. Исходный код и описание проекта — в репозитории на GitHub.</span>
+                  <span class="gh-repo__tags"><span>ECS8</span><span>SCADA</span><span>плагин</span></span>
+                </span>
+                <span class="gh-repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
+              </a>
+            </li>
+            <li>
+              <a class="gh-repo" href="https://github.com/SemonoffArt/ecs7datalog" target="_blank" rel="noopener noreferrer">
+                <span class="gh-repo__num" aria-hidden="true">G03</span>
+                <span class="gh-repo__body">
+                  <span class="gh-repo__top">
+                    <span class="gh-repo__name">ECS7 DataLog</span>
+                    <span class="gh-repo__slug">SemonoffArt / ecs7datalog</span>
+                  </span>
+                  <span class="gh-repo__desc">Журналирование и выгрузка данных SCADA-системы FLS ECS7. Исходный код и описание проекта — в репозитории на GitHub.</span>
+                  <span class="gh-repo__tags"><span>ECS7</span><span>SCADA</span><span>данные</span></span>
+                </span>
+                <span class="gh-repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
+              </a>
+            </li>
+            <li>
+              <a class="gh-repo" href="https://github.com/SemonoffArt/maintenance_alert" target="_blank" rel="noopener noreferrer">
+                <span class="gh-repo__num" aria-hidden="true">G04</span>
+                <span class="gh-repo__body">
+                  <span class="gh-repo__top">
+                    <span class="gh-repo__name">Maintenance Alert</span>
+                    <span class="gh-repo__slug">SemonoffArt / maintenance_alert</span>
+                  </span>
+                  <span class="gh-repo__desc">Контроль сроков техобслуживания оборудования АСУ ТП: читает Excel-таблицу, отправляет e-mail-уведомления о приближающихся работах, показывает статусы и статистику на веб-дашборде, ведёт журнал и резервные копии.</span>
+                  <span class="gh-repo__tags"><span>Python</span><span>Flask</span><span>Excel</span><span>e-mail</span></span>
+                </span>
+                <span class="gh-repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
+              </a>
+            </li>
+            <li>
+              <a class="gh-repo" href="https://github.com/SemonoffArt/ecs7search" target="_blank" rel="noopener noreferrer">
+                <span class="gh-repo__num" aria-hidden="true">G05</span>
+                <span class="gh-repo__body">
+                  <span class="gh-repo__top">
+                    <span class="gh-repo__name">ECS7SEARCH</span>
+                    <span class="gh-repo__slug">SemonoffArt / ecs7search</span>
+                  </span>
+                  <span class="gh-repo__desc">Поиск тегов SCADA FLS ECS7/ECS8 по мнемосхемам, PDF-схемам, I/O-листам и базам ABB FLSA Pro — с подсветкой найденного прямо на скриншотах экранов и аналитикой аварий Bus Fault.</span>
+                  <span class="gh-repo__tags"><span>Python</span><span>Flask</span><span>ECS7 / ECS8</span><span>SCADA</span></span>
+                </span>
+                <span class="gh-repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
+              </a>
+            </li>
+            <li>
+              <a class="gh-repo" href="https://github.com/SemonoffArt/tot_plus" target="_blank" rel="noopener noreferrer">
+                <span class="gh-repo__num" aria-hidden="true">G06</span>
+                <span class="gh-repo__body">
+                  <span class="gh-repo__top">
+                    <span class="gh-repo__name">TOT Plus</span>
+                    <span class="gh-repo__slug">SemonoffArt / tot_plus</span>
+                  </span>
+                  <span class="gh-repo__desc">Импульсный накопительный счётчик весов с коррекцией: алгоритм для Siemens S7-400 в STEP 7, который считает вес без накопления ошибки чисел с плавающей точкой. В репозитории — AWL-исходник и проверочные блокноты.</span>
+                  <span class="gh-repo__tags"><span>Siemens S7-400</span><span>STEP 7</span><span>AWL</span><span>алгоритм</span></span>
+                </span>
+                <span class="gh-repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
+              </a>
+            </li>
+            <li>
+              <a class="gh-repo" href="https://github.com/SemonoffArt/rivet_detector" target="_blank" rel="noopener noreferrer">
+                <span class="gh-repo__num" aria-hidden="true">G07</span>
+                <span class="gh-repo__body">
+                  <span class="gh-repo__top">
+                    <span class="gh-repo__name">Rivet Detector</span>
+                    <span class="gh-repo__slug">SemonoffArt / rivet_detector</span>
+                  </span>
+                  <span class="gh-repo__desc">Детектор заклёпок на конвейерной ленте: глобальная библиотека TIA Portal v16 с FB3 для Siemens S7-1500. Алгоритм выделяет заклёпки по паттерну срабатывания металлодетектора, чтобы их можно было игнорировать.</span>
+                  <span class="gh-repo__tags"><span>Siemens S7-1500</span><span>TIA Portal</span><span>GLIB</span><span>FB3</span></span>
+                </span>
+                <span class="gh-repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>
+              </a>
+            </li>
+          </ol>
+          <p class="gh-repos__more">
+            <a class="link-arrow" href="https://github.com/SemonoffArt" target="_blank" rel="noopener noreferrer">
+              Все репозитории на GitHub
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </p>
+        </div>
+
+        <p class="cases__foot" data-reveal>
+          <span>Не нашли похожую задачу?</span>
+          <a class="link-arrow" href="#contact">Расскажите о своей <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         04 · ОПЫТ
+         ================================================================== -->
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="shell">
+        <header class="masthead" data-reveal>
+          <div class="masthead__rail">
+            <span class="masthead__index" aria-hidden="true">04</span>
+            <span class="masthead__label">Опыт</span>
+            <span class="masthead__rule" aria-hidden="true"></span>
+            <span class="masthead__meta">Журнал смен · с 2000 года</span>
+          </div>
+          <h2 class="masthead__title" id="experience-title">Журнал смен.</h2>
+          <p class="masthead__lead">Четыре записи: от сетевой инфраструктуры и гранулометрии до трёх ЗИФ в «Технолинк» и запуска АСУ ТП ЗИФ2 в «Павлике».</p>
+        </header>
+
+        <ol class="shifts" data-stagger>
+          <li class="shift shift--current" data-reveal>
+            <div class="shift__when">
+              <p class="shift__state"><i class="shift__lamp" aria-hidden="true"></i>Текущая смена</p>
+              <p class="shift__period">2015 —<br> сейчас</p>
+              <p class="shift__dates">с января 2015</p>
+            </div>
+            <div class="shift__main">
+              <div class="shift__head">
+                <h3 class="shift__company">
+                  <a href="https://www.pavlik-gold.ru/" target="_blank" rel="noopener noreferrer">
+                    ОАО «Золоторудная компания «Павлик»
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </a>
+                </h3>
+                <p class="shift__role">Ведущий инженер АСУ ТП</p>
+              </div>
+              <p class="shift__lead">Разработал и запустил АСУ ТП ЗИФ2.</p>
+              <ul class="shift__list">
+                <li>Разработка и обслуживание нижнего, среднего и верхнего уровней АСУ ТП: Siemens, Allen-Bradley, ОВЕН</li>
+                <li>ПНР, монтаж и шефмонтаж; настройка КИП и частотного привода</li>
+                <li>Сети Ethernet, PROFINET, PROFIBUS, Modbus; технологическое видеонаблюдение</li>
+                <li>Документация и сопровождение действующего производства</li>
+              </ul>
+              <ul class="shift__tags" aria-label="Технологии">
+                <li>Siemens</li><li>Allen-Bradley</li><li>ОВЕН</li><li>PROFINET</li><li>PROFIBUS</li><li>Modbus</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="shift" data-reveal>
+            <div class="shift__when">
+              <p class="shift__state"><i class="shift__lamp" aria-hidden="true"></i>Запись 02</p>
+              <p class="shift__period">2003 —<br> 2014</p>
+              <p class="shift__dates">январь 2003 — декабрь 2014</p>
+            </div>
+            <div class="shift__main">
+              <div class="shift__head">
+                <h3 class="shift__company">
+                  <a href="https://technolink.spb.ru" target="_blank" rel="noopener noreferrer">
+                    УФ ЗАО «Технолинк»
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </a>
+                </h3>
+                <p class="shift__role">Ведущий инженер АСУ ТП</p>
+              </div>
+              <p class="shift__lead">Три золотоизвлекательные фабрики и серия агрегатных АСУ — от обследования до обучения операторов.</p>
+              <ul class="shift__list">
+                <li>Предпроектное обследование, проектирование систем АСУ и разработка документации</li>
+                <li>ПО нижнего, среднего и верхнего уровней: GE IP, Siemens, Allen-Bradley, Mitsubishi и др.</li>
+                <li>ПНР, шефмонтаж, настройка КИП и частотного привода</li>
+                <li>Семинары и обучающие курсы для заказчиков</li>
+              </ul>
+              <div class="shift__projects">
+                <p class="shift__projects-title">Объекты</p>
+                <ul class="shift__projects-list">
+                  <li>АСУТП ЗИФ ГОК «Белая Гора» — ООО «Руссдрагмет», ООО «Белая Гора»</li>
+                  <li>АСУТП ЗИФ «Кубака» — ОАО «Омолонская золоторудная компания» (Полиметалл УК)</li>
+                  <li>АСУТП ЗИФ «Дарасунский рудник» — ООО «Руссдрагмет», ООО «Дарасунский рудник»</li>
+                  <li>Множество агрегатных АСУ</li>
+                </ul>
+              </div>
+              <ul class="shift__tags" aria-label="Технологии">
+                <li>GE IP</li><li>Siemens</li><li>Allen-Bradley</li><li>Mitsubishi</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="shift" data-reveal>
+            <div class="shift__when">
+              <p class="shift__state"><i class="shift__lamp" aria-hidden="true"></i>Запись 03</p>
+              <p class="shift__period">2003</p>
+              <p class="shift__dates">январь — сентябрь 2003</p>
+            </div>
+            <div class="shift__main">
+              <div class="shift__head">
+                <h3 class="shift__company">
+                  <a href="http://www.uralautomatica.ru" target="_blank" rel="noopener noreferrer">
+                    ЗАО «Уралавтоматика инжиниринг»
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </a>
+                </h3>
+                <p class="shift__role">Инженер АСУ ТП</p>
+              </div>
+              <p class="shift__lead">Разработал ПО для прибора измерения гранулометрического состава руды.</p>
+              <ul class="shift__list">
+                <li>Разработка ПО и документации для систем АСУ ТП</li>
+              </ul>
+              <ul class="shift__tags" aria-label="Технологии">
+                <li>ПО АСУ ТП</li><li>Документация</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="shift" data-reveal>
+            <div class="shift__when">
+              <p class="shift__state"><i class="shift__lamp" aria-hidden="true"></i>Запись 04</p>
+              <p class="shift__period">2000 —<br> 2003</p>
+              <p class="shift__dates">февраль 2000 — январь 2003</p>
+            </div>
+            <div class="shift__main">
+              <div class="shift__head">
+                <h3 class="shift__company">ООО «Ревдинский завод светотехнических изделий»</h3>
+                <p class="shift__role">Системный администратор</p>
+              </div>
+              <p class="shift__lead">Сетевая инфраструктура, серверы и безопасность данных — фундамент, с которого началась автоматизация.</p>
+              <ul class="shift__list">
+                <li>Управление сетевой инфраструктурой компании</li>
+                <li>Обеспечение безопасности данных</li>
+                <li>Администрирование серверов и рабочих станций</li>
+                <li>Поддержка пользователей и решение технических проблем</li>
+              </ul>
+              <ul class="shift__tags" aria-label="Технологии">
+                <li>Сети</li><li>Серверы</li><li>Безопасность</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <div class="experience__foot" data-reveal>
+          <p>Задачи, проекты и инструменты — в резюме.</p>
+          <a class="btn btn--ghost btn--md" href="files/Резюме Инженер АСУ ТП Семёнов А А.pdf" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            <span>Скачать резюме</span>
+            <span class="btn__meta">PDF</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         05 · СТЕК
+         ================================================================== -->
+    <section class="section stack" id="stack" aria-labelledby="stack-title">
+      <div class="shell">
+        <header class="masthead" data-reveal>
+          <div class="masthead__rail">
+            <span class="masthead__index" aria-hidden="true">05</span>
+            <span class="masthead__label">Стек</span>
+            <span class="masthead__rule" aria-hidden="true"></span>
+            <span class="masthead__meta">7 групп · 51 позиция</span>
+          </div>
+          <h2 class="masthead__title" id="stack-title">Техническая<br class="br-wide"> комплектация.</h2>
+          <p class="masthead__lead">Семь групп — контроллеры и среды разработки, SCADA и HMI, языки МЭК 61131-3, сети, полевой уровень, данные и проектирование. Только то, что применяю в работе.</p>
+        </header>
+
+        <div class="spec" data-reveal>
+          <div class="spec__legend" aria-hidden="true">
+            <span>Поз.</span>
+            <span>Группа</span>
+            <span>Состав</span>
+          </div>
+          <ol class="spec__list">
+            <li class="spec__row">
+              <span class="spec__num" aria-hidden="true">01</span>
+              <h3 class="spec__name">ПЛК и среды разработки</h3>
+              <ul class="spec__items" aria-label="ПЛК и среды разработки">
+                <li>Siemens S7-1500 / S7-1200 / S7-400 / S7-300</li><li>TIA Portal</li><li>STEP 7</li><li>WinCC</li><li>Allen-Bradley</li><li>RSLogix 5000</li><li>GE Fanuc</li><li>Proficy Machine Edition</li><li>Mitsubishi FX</li><li>ОВЕН</li><li>CODESYS</li><li>Weintek</li><li>METSO</li><li>ACESYS</li>
+              </ul>
+            </li>
+            <li class="spec__row">
+              <span class="spec__num" aria-hidden="true">02</span>
+              <h3 class="spec__name">SCADA и HMI</h3>
+              <ul class="spec__items" aria-label="SCADA и HMI">
+                <li>Proficy CIMPLICITY</li><li>WinCC</li><li>Alpha.SCADA</li><li>FLS ECS8</li><li>ECS7</li><li>Weintek</li><li>Siemens OP MP-277</li><li>Siemens OP KT-700 Basic</li>
+              </ul>
+            </li>
+            <li class="spec__row">
+              <span class="spec__num" aria-hidden="true">03</span>
+              <h3 class="spec__name">Языки МЭК 61131-3</h3>
+              <ul class="spec__items" aria-label="Языки МЭК 61131-3">
+                <li>LD</li><li>FBD</li><li>IL</li><li>STL</li><li>ST</li>
+              </ul>
+            </li>
+            <li class="spec__row">
+              <span class="spec__num" aria-hidden="true">04</span>
+              <h3 class="spec__name">Сети и протоколы</h3>
+              <ul class="spec__items" aria-label="Сети и протоколы">
+                <li>Ethernet</li><li>TCP/IP</li><li>PROFINET</li><li>PROFIBUS</li><li>Modbus</li><li>RS-485</li><li>MQTT</li><li>OPC</li>
+              </ul>
+            </li>
+            <li class="spec__row">
+              <span class="spec__num" aria-hidden="true">05</span>
+              <h3 class="spec__name">Полевой уровень и приводы</h3>
+              <ul class="spec__items" aria-label="Полевой уровень и приводы">
+                <li>КИП</li><li>ABB ACS</li><li>Schneider Altivar ATV</li><li>INVT Goodrive</li><li>SIMOCODE</li>
+              </ul>
+            </li>
+            <li class="spec__row">
+              <span class="spec__num" aria-hidden="true">06</span>
+              <h3 class="spec__name">Данные и код</h3>
+              <ul class="spec__items" aria-label="Данные и код">
+                <li>Python</li><li>MS SQL</li><li>InfluxDB</li><li>Grafana</li><li>Zabbix</li><li>VBS / VBA</li>
+              </ul>
+            </li>
+            <li class="spec__row">
+              <span class="spec__num" aria-hidden="true">07</span>
+              <h3 class="spec__name">Проектирование и системы</h3>
+              <ul class="spec__items" aria-label="Проектирование и системы">
+                <li>AutoCAD</li><li>EPLAN</li><li>SPlan</li><li>Windows</li><li>Linux</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <p class="stack__foot" data-reveal>
+          <span>Нужен конкретный стек под задачу?</span>
+          <a class="link-arrow" href="#contact">Обсудим <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         06 · ОБРАЗОВАНИЕ
+         ================================================================== -->
+    <section class="section education" id="education" aria-labelledby="education-title">
+      <div class="shell">
+        <header class="masthead" data-reveal>
+          <div class="masthead__rail">
+            <span class="masthead__index" aria-hidden="true">06</span>
+            <span class="masthead__label">Образование</span>
+            <span class="masthead__rule" aria-hidden="true"></span>
+            <span class="masthead__meta">УГГУ · Екатеринбург</span>
+          </div>
+          <h2 class="masthead__title" id="education-title">Инженерная<br class="br-wide"> школа.</h2>
+          <p class="masthead__lead">Уральский государственный горный университет — база, с которой началась автоматизация технологических процессов и производств.</p>
+        </header>
+
+        <div class="diploma" data-reveal>
+          <div class="diploma__logo">
+            <img src="assets/img/uggu.svg" width="248" height="117"
+                 alt="Знак Уральского государственного горного университета — 110 УГГУ"
+                 loading="lazy" decoding="async">
+            <p class="diploma__caption">УГГУ · Екатеринбург</p>
+          </div>
+          <div class="diploma__body">
+            <p class="diploma__kicker">Высшее образование</p>
+            <h3 class="diploma__name">Уральский государственный горный университет</h3>
+            <dl class="diploma__dl">
+              <div>
+                <dt>Факультет</dt>
+                <dd>Горно-механический</dd>
+              </div>
+              <div>
+                <dt>Специальность</dt>
+                <dd>Автоматизация технологических процессов и производств</dd>
+              </div>
+              <div>
+                <dt>Город</dt>
+                <dd>Екатеринбург</dd>
+              </div>
+            </dl>
+            <a class="link-arrow diploma__link" href="https://ursmu.ru/" target="_blank" rel="noopener noreferrer">
+              ursmu.ru
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="diploma__mark" aria-hidden="true">
+            <span class="diploma__mark-top">УГГУ</span>
+            <span class="diploma__mark-rule"></span>
+            <span class="diploma__mark-bottom">Горный университет</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         07 · КОНТАКТЫ
+         ================================================================== -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell">
+        <div class="contact__head">
+          <div class="contact__mast" data-reveal>
+            <div class="masthead__rail">
+            <span class="masthead__index" aria-hidden="true">07</span>
+            <span class="masthead__label">Контакты</span>
+              <span class="masthead__rule" aria-hidden="true"></span>
+              <span class="masthead__meta">Екатеринбург · Россия</span>
+            </div>
+            <h2 class="masthead__title contact__title" id="contact-title">Подать<br> сигнал.</h2>
+          </div>
+          <div class="contact__aside" data-reveal>
+            <p class="contact__lead">Нужна АСУ ТП, ПЛК, HMI/SCADA или диагностика действующей системы? Напишите — обсудим задачу, объём и формат работы.</p>
+            <p class="contact__status"><span class="lamp-dot lamp-dot--ink" aria-hidden="true"></span>Открыт к проектам и предложениям</p>
+          </div>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__primary" data-reveal>
+            <p class="contact__label">Почта — прямой канал</p>
+            <a class="contact__email" href="mailto:semonoff@gmail.com">semonoff@gmail.com</a>
+            <div class="contact__copy-row">
+              <button class="copy-btn" type="button" data-copy-email="semonoff@gmail.com">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>
+                <span data-copy-label>Скопировать email</span>
+              </button>
+              <span class="copy-status" data-copy-status aria-live="polite"></span>
+            </div>
+            <p class="contact__place">Екатеринбург · Россия · с 2000 года</p>
+          </div>
+
+          <div class="contact__channels" data-reveal>
+            <p class="channels__label">Другие каналы</p>
+            <ul class="channels">
+              <li>
+                <a class="channel" href="https://t.me/Semonoff" target="_blank" rel="noopener noreferrer">
+                  <span class="channel__idx" aria-hidden="true">01</span>
+                  <span class="channel__name">Telegram</span>
+                  <span class="channel__value">@Semonoff</span>
+                  <span class="channel__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </li>
+              <li>
+                <a class="channel" href="https://github.com/SemonoffArt" target="_blank" rel="noopener noreferrer">
+                  <span class="channel__idx" aria-hidden="true">02</span>
+                  <span class="channel__name">GitHub</span>
+                  <span class="channel__value">SemonoffArt</span>
+                  <span class="channel__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </li>
+              <li>
+                <a class="channel" href="https://vk.com/semonoff_art" target="_blank" rel="noopener noreferrer">
+                  <span class="channel__idx" aria-hidden="true">03</span>
+                  <span class="channel__name">VK</span>
+                  <span class="channel__value">semonoff_art</span>
+                  <span class="channel__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </li>
+              <li>
+                <a class="channel channel--pdf" href="files/Резюме Инженер АСУ ТП Семёнов А А.pdf" download>
+                  <span class="channel__idx" aria-hidden="true">04</span>
+                  <span class="channel__name">Резюме</span>
+                  <span class="channel__value">PDF · инженер АСУ ТП</span>
+                  <span class="channel__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact__sign" aria-hidden="true">
+          <span class="contact__signword">Семёнов</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       ПОДВАЛ
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="shell footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark brand__mark--sm" aria-hidden="true">
+          <svg viewBox="0 0 44 44" focusable="false">
+            <rect width="44" height="44" fill="#ff5a1f"/>
+            <rect x="18" y="7" width="8" height="8" rx="2" fill="#141410"/>
+            <rect x="18" y="17" width="8" height="8" rx="2" fill="#141410" opacity=".58"/>
+            <rect x="18" y="27" width="8" height="8" rx="2" fill="#141410" opacity=".32"/>
+            <rect x="14" y="38" width="16" height="2" fill="#141410"/>
+          </svg>
+        </span>
+        <div>
+          <p class="footer__name">Семёнов Артемий</p>
+          <p class="footer__role">Ведущий инженер АСУ ТП · Екатеринбург</p>
+        </div>
+      </div>
+      <p class="footer__copy">© 2000—<span data-year>2026</span> Артемий Семёнов</p>
+      <button class="to-top" type="button" data-to-top aria-label="Наверх, к началу страницы">
+        <span>Наверх</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5m0 0-6 6m6-6 6 6"/></svg>
+      </button>
+    </div>
+    <div class="shell footer__bottom">
+      <p>АСУ ТП · КИП · ПЛК · СЕТИ · HMI/SCADA · Python</p>
+      <p>Екатеринбург · Россия · с 2000 года</p>
+    </div>
+  </footer>
+
+  <!-- Сквозная сигнальная шина: провода и импульсы между разделами 01–07.
+       Строится в assets/signal.js; слой декоративный и не перехватывает ввод. -->
+  <div class="wirebus" data-wirebus aria-hidden="true"></div>
+
+  <script src="assets/site-data.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/signal.js"></script>
+</body>
+</html>

@@ -70,4 +70,7 @@ defaults:
       path: ""
       type: "posts"
     values:
-      permalink: ""
+      # Старые посты больше не собираются в корневой index.html:
+      # главная страница теперь — выбранный концепт «Сигнал» (корневой index.html).
+      # Посты остаются доступны как архив по уникальным адресам.
+      permalink: "/archive/:year/:month/:day/:title/"

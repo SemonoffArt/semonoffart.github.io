@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Shared utilities for all three design concepts.
+   Load after fonts.css and before the concept's own stylesheet.
+   ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+html.nav-open,
+html.dialog-open {
+  overflow: hidden;
+}
+
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 2000;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #071012;
+  font-family: 'Onest Variable', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
+  transition: top 0.2s ease;
+}
+.skip-link:focus-visible {
+  top: 14px;
+  outline: 3px solid #ffb454;
+  outline-offset: 2px;
+}
+
+/* Reading-progress bar. Markup:
+   <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div> */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1200;
+  height: 3px;
+  pointer-events: none;
+  background: transparent;
+}
+.scroll-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--progress-accent, #54efcf);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+/* Scroll-reveal primitives.
+   Add .js to <html> inline in <head> so content stays visible without JS.
+   Elements with [data-reveal] receive .is-visible from core.js when they
+   enter the viewport. Tune distance, scale and delay through CSS variables
+   or a numeric data-reveal-delay="120" attribute. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 30px), 0) scale(var(--reveal-scale, 1));
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Fade-only variant: data-reveal="fade" */
+.js [data-reveal="fade"] { --reveal-y: 0px; }
+/* Gentle scale variant: data-reveal="zoom" */
+.js [data-reveal="zoom"] { --reveal-y: 22px; --reveal-scale: 0.965; }
+
+/* Concept switcher is inserted by core.js on pages with data-concept.
+   Its styling lives in dock.css. */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .skip-link { transition: none !important; }
+}
+
+@media print {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .scroll-progress,
+  .proto-dock { display: none !important; }
+}
