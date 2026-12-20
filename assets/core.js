@@ -264,8 +264,10 @@
       var src = assetUrl(image.src);
       var alt = image.alt || '';
       var caption = image.caption ? '<figcaption>' + escapeHtml(image.caption) + '</figcaption>' : '';
-      return '<figure class="case-item__figure">' +
-        '<a class="case-item__shot" href="' + escapeHtml(src) + '" target="_blank" rel="noopener noreferrer" data-gallery-shot aria-haspopup="dialog" aria-label="Открыть изображение в галерее: ' + escapeHtml(alt) + '">' +
+      var wide = image.wide ? ' case-item__figure--wide' : '';
+      var wideShot = image.wide ? ' case-item__shot--landscape' : '';
+      return '<figure class="case-item__figure' + wide + '">' +
+        '<a class="case-item__shot' + wideShot + '" href="' + escapeHtml(src) + '" target="_blank" rel="noopener noreferrer" data-gallery-shot aria-haspopup="dialog" aria-label="Открыть изображение в галерее: ' + escapeHtml(alt) + '">' +
           '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async">' +
         '</a>' + caption + '</figure>';
     }).join('');

@@ -2894,25 +2894,36 @@ strong { font-weight: 600; }
   overflow: visible;
 }
 
-/* Кабели: тёмная изоляция + цветная жила. */
+/* Мягкая палитра шины: медь, охра, тёплый камень и приглушённая изоляция.
+   Токены отдельные от ярких --orange / --amber / --bone, которыми остаются
+   оформлены заголовки, кнопки и номерные знаки. */
+:root {
+  --wire-copper: #d08f6e;
+  --wire-ochre: #cfb27c;
+  --wire-stone: #c4bbaa;
+  --wire-casing: #3d3a31;
+}
+
+/* Кабели: мягкая изоляция + приглушённая цветная жила. */
 .wb-cable {
   fill: none;
   stroke-linecap: round;
 }
 .wb-cable--casing {
-  stroke: var(--ink);
-  opacity: 0.96;
+  stroke: var(--wire-casing);
+  opacity: 0.46;
 }
-.wb-cable--core { opacity: 0.94; }
+.wb-cable--core { opacity: 0.68; }
 
+.wb-cap { opacity: 0.86; }
 .wb-cap rect {
   fill: var(--ink);
-  stroke: var(--orange);
-  stroke-width: 1.3;
+  stroke: var(--wire-copper);
+  stroke-width: 1.2;
 }
 .wb-cap__pin {
   stroke: var(--ink);
-  stroke-width: 0.8;
+  stroke-width: 0.7;
 }
 
 /* Отводы к номерным знакам разделов. */
@@ -2920,66 +2931,76 @@ strong { font-weight: 600; }
   fill: none;
   stroke-linecap: round;
 }
-.wb-stub--casing { stroke: var(--ink); }
-.wb-stub--core {
-  stroke: var(--orange);
-  transition: stroke 0.16s ease;
+.wb-stub--casing {
+  stroke: var(--wire-casing);
+  opacity: 0.46;
 }
-.wb-stub--core.is-live { stroke: var(--bone); }
+.wb-stub--core {
+  stroke: var(--wire-copper);
+  opacity: 0.72;
+  transition: stroke 0.16s ease, opacity 0.16s ease;
+}
+.wb-stub--core.is-live {
+  stroke: var(--wire-stone);
+  opacity: 0.94;
+}
 
-/* Узлы на шине. */
+/* Узлы на шине: спокойное кольцо, деликатный ореол при прохождении импульса. */
 .wb-node__halo {
-  fill: var(--orange);
+  fill: var(--wire-copper);
   opacity: 0;
   transition: opacity 0.22s ease;
 }
 .wb-node__ring {
-  fill: var(--ink);
-  stroke: var(--orange);
-  stroke-width: 1.8;
-  transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+  fill: var(--wire-casing);
+  stroke: var(--wire-copper);
+  stroke-opacity: 0.88;
+  stroke-width: 1.5;
+  transition: fill 0.18s ease, stroke 0.18s ease, stroke-opacity 0.18s ease, stroke-width 0.18s ease;
 }
 .wb-node__dot {
-  fill: var(--bone);
+  fill: var(--wire-stone);
   transition: fill 0.18s ease;
 }
-.wb-node.is-live .wb-node__halo { opacity: 0.28; }
+.wb-node.is-live .wb-node__halo { opacity: 0.16; }
 .wb-node.is-live .wb-node__ring {
-  fill: var(--bone);
-  stroke: var(--ink);
-  stroke-width: 2.3;
+  fill: var(--wire-stone);
+  stroke: var(--wire-casing);
+  stroke-opacity: 1;
+  stroke-width: 2;
 }
-.wb-node.is-live .wb-node__dot { fill: var(--orange); }
+.wb-node.is-live .wb-node__dot { fill: var(--wire-copper); }
 
-/* Импульсы: светящееся ядро, цветное кольцо и шлейф позади. */
+/* Импульсы: мягкое ядро, приглушённое кольцо и шлейф позади. */
 .wb-pulse {
   will-change: transform, opacity;
 }
-.wb-pulse--orange { --wb-pulse: var(--orange); }
-.wb-pulse--amber { --wb-pulse: var(--amber); }
-.wb-pulse--bone { --wb-pulse: var(--bone); }
+.wb-pulse--orange { --wb-pulse: var(--wire-copper); }
+.wb-pulse--amber { --wb-pulse: var(--wire-ochre); }
+.wb-pulse--bone { --wb-pulse: var(--wire-stone); }
 .wb-pulse__tail {
   fill: none;
   stroke: var(--wb-pulse);
-  stroke-width: 2;
+  stroke-width: 1.7;
   stroke-linecap: round;
-  opacity: 0.6;
+  opacity: 0.46;
 }
 .wb-pulse__halo {
   fill: var(--wb-pulse);
-  opacity: 0.24;
+  opacity: 0.14;
 }
 .wb-pulse--bone .wb-pulse__halo {
-  fill: var(--orange);
-  opacity: 0.14;
+  fill: var(--wire-copper);
+  opacity: 0.1;
 }
 .wb-pulse__ring {
   fill: var(--wb-pulse);
-  stroke: var(--ink);
-  stroke-width: 1.8;
+  fill-opacity: 0.9;
+  stroke: var(--wire-casing);
+  stroke-width: 1.4;
 }
-.wb-pulse__core { fill: var(--bone); }
-.wb-pulse--bone .wb-pulse__core { fill: var(--orange); }
+.wb-pulse__core { fill: var(--wire-stone); }
+.wb-pulse--bone .wb-pulse__core { fill: var(--wire-copper); }
 
 /* Номерной знак раздела загорается, когда импульс проходит мимо узла.
    Двойное кольцо строится от темы раздела (--focus), поэтому читается
@@ -2990,8 +3011,8 @@ strong { font-weight: 600; }
 .masthead__index.is-energized {
   box-shadow:
     0 0 0 3px var(--focus, var(--ink)),
-    0 0 0 5px var(--orange),
-    0 0 22px rgba(255, 90, 31, 0.7);
+    0 0 0 5px var(--wire-copper),
+    0 0 14px rgba(208, 143, 110, 0.38);
 }
 
 @media (prefers-reduced-motion: reduce) {

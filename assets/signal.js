@@ -253,17 +253,20 @@
       var value = window.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
       return value || fallback;
     }
-    /* Цвета жил берутся из токенов палитры Signal: оранжевый, янтарный, кость. */
+    /* Приглушённые цвета жил: медь, охра, тёплый камень. Это отдельные
+       токены шины (--wire-*), чтобы не менять яркую палитру Signal у
+       заголовков, кнопок и номерных знаков. */
     var WIRE_COLORS = [
-      readToken('--orange', '#ff5a1f'),
-      readToken('--amber', '#ffb02e'),
-      readToken('--bone', '#efe9dd')
+      readToken('--wire-copper', '#d08f6e'),
+      readToken('--wire-ochre', '#cfb27c'),
+      readToken('--wire-stone', '#c4bbaa')
     ];
     /* Шина идёт справа от центрального блока контента. Отступ считается от
-       правого края мачтхеда (контентной колонки) до оси жгута. */
+       правого края мачтхеда (контентной колонки) до оси жгута: 72 px, а на
+       узких окнах жгут прижимается к правому краю, сохраняя поля 10 px. */
     var WIRE_MIN_CONTENT_RIGHT = 56;
-    var WIRE_RAIL_GAP = 52;
-    var WIRE_MIN_RAIL_RIGHT = 12;
+    var WIRE_RAIL_GAP = 72;
+    var WIRE_MIN_RAIL_RIGHT = 10;
     var state = { built: false, reduced: motionQuery.matches, nodes: [], pulses: [], geom: null };
     var ticking = false;
     var rebuildTimer = null;
@@ -361,7 +364,7 @@
       var casingW = 4.4;
       var coreW = 1.7;
       var ringR = 7.0;
-      var capW = 24;
+      var capW = 20;
       var capH = 15;
       var nodes = [];
 

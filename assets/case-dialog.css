@@ -568,3 +568,19 @@
   .case-item__link { transition: none; }
   .case-item__shot:hover img { transform: none; }
 }
+
+
+/* Широкие листы (структурные схемы) — на всю ширину строки, без обрезки:
+   портретные превью руководств остаются в своей сетке 3 / 4.15. */
+.case-dialog[data-media="docs"] .case-item__figure--wide {
+  flex: 1 1 100%;
+  max-width: none;
+}
+.case-dialog[data-media="docs"] .case-item__shot--landscape {
+  aspect-ratio: 1600 / 1131;
+  background: #f4f1ea;
+}
+.case-dialog[data-media="docs"] .case-item__shot--landscape img {
+  object-fit: contain;
+  object-position: center;
+}
