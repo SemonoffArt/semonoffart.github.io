@@ -378,7 +378,7 @@
               </div>
               <div class="p-step__body">
                 <h3 class="p-step__name">Загрузка</h3>
-                <p class="p-step__desc">Питатель и лента подают руду в мельницу. Расход руды снимает датчик.</p>
+                <p class="p-step__desc">Питатель и лента подают руду в мельницу. Расход руды снимают конвейерные весы.</p>
                 <p class="p-step__signal"><i aria-hidden="true"></i><span>сигнал датчика → ПЛК</span></p>
               </div>
             </li>
@@ -416,7 +416,7 @@
               </div>
               <div class="p-step__body">
                 <h3 class="p-step__name">Измельчение</h3>
-                <p class="p-step__desc">Мельница SAG мелет руду в пульпу. Обороты регулирует частотный привод, мощность — под контролем.</p>
+                <p class="p-step__desc">Мельница ПСИ мелет руду в пульпу. Обороты регулирует SER привод, мощность — под контролем.</p>
                 <p class="p-step__signal"><i aria-hidden="true"></i><span>сигнал датчика → ПЛК</span></p>
               </div>
             </li>
@@ -590,7 +590,7 @@
           <p class="process__formula" aria-label="Цикл управления: измерение, решение, управление, контроль">
             <span>Измерение</span><i aria-hidden="true">→</i><span>Решение</span><i aria-hidden="true">→</i><span>Управление</span><i aria-hidden="true">→</i><span>Контроль</span>
           </p>
-          <p class="process__note">Обратная связь замыкает контур: питатель меняет подачу — датчик снова её измеряет.</p>
+          <p class="process__note">Обратная связь замыкает контур: питатель меняет подачу — весы снова её измеряют.</p>
         </footer>
       </div>
     </section>
@@ -757,7 +757,7 @@
             <ul class="module__points">
               <li>КИП: подбор, настройка, диагностика</li>
               <li>Частотные приводы: ABB ACS, Schneider Altivar ATV, INVT Goodrive</li>
-              <li>Устройства плавного пуска и защиты: SIMOCODE</li>
+              <li>Устройства пуска и защиты: SIMOCODE</li>
               <li>Монтаж, ПНР и шефмонтаж на объекте</li>
             </ul>
           </article>
@@ -781,9 +781,9 @@
             <h3 class="module__title" id="module-plc-title">ПЛК и прикладные алгоритмы</h3>
             <p class="module__text">Программирую контроллеры разных производителей и пишу логику, которую можно проверить, сопровождать и масштабировать.</p>
             <ul class="module__points">
-              <li>Siemens S7-1500 / S7-400: TIA Portal, STEP 7, WinCC</li>
-              <li>Allen-Bradley, RSLogix 5000, FactoryTalk; GE Fanuc, Proficy</li>
-              <li>ОВЕН, CODESYS, Mitsubishi FX, Weintek, METSO, ACESYS</li>
+              <li>Siemens S7-1500 / 1200 / 400 / 300: TIA Portal, STEP7</li>
+              <li>Allen-Bradley: RSLogix 5000; GE IP (Fanuc): Proficy</li>
+              <li>ОВЕН, CODESYS, Mitsubishi</li>
               <li>МЭК 61131-3: LD, FBD, IL, STL, ST</li>
             </ul>
           </article>
@@ -808,7 +808,7 @@
             <p class="module__text">Собираю связность объекта: от полевой шины до обмена с верхним уровнем и внешними сервисами.</p>
             <ul class="module__points">
               <li>Ethernet, TCP/IP</li>
-              <li>PROFINET, PROFIBUS</li>
+              <li>OPC, PROFINET,  PROFIBUS</li>
               <li>Modbus, RS-485</li>
               <li>Обмен ПЛК ↔ SCADA ↔ базы данных и сервисы</li>
             </ul>
@@ -833,9 +833,9 @@
             <h3 class="module__title" id="module-hmi-title">HMI, SCADA и данные для решений</h3>
             <p class="module__text">Делаю интерфейсы, в которых видно состояние процесса, и собираю данные так, чтобы ими можно было пользоваться.</p>
             <ul class="module__points">
-              <li>WinCC, Proficy CIMPLICITY, FactoryTalk, PCVue, FLS ECS8</li>
-              <li>Панели оператора Siemens: OP MP-277, OP KT-700 Basic, Weintek</li>
-              <li>Python, MS SQL, InfluxDB, Grafana, Zabbix</li>
+              <li>WinCC, Proficy CIMPLICITY, FactoryTalk, Alpha.SCADA, FLS ECS, PCVue </li>
+              <li>Панели оператора Siemens, Weintek</li>
+              <li>MS SQL, InfluxDB, Python,  Grafana</li>
               <li>Отчёты, тренды, визуализация и диспетчеризация</li>
             </ul>
           </article>
@@ -1180,11 +1180,11 @@
               <ul class="shift__list">
                 <li>Разработка и обслуживание нижнего, среднего и верхнего уровней АСУ ТП: Siemens, Allen-Bradley, ОВЕН</li>
                 <li>ПНР, монтаж и шефмонтаж; настройка КИП и частотного привода</li>
-                <li>Сети Ethernet, PROFINET, PROFIBUS, Modbus; технологическое видеонаблюдение</li>
+                <li>Сети Ethernet, PROFINET, PROFIBUS, OPC, Modbus; технологическое видеонаблюдение</li>
                 <li>Документация и сопровождение действующего производства</li>
               </ul>
               <ul class="shift__tags" aria-label="Технологии">
-                <li>Siemens</li><li>Allen-Bradley</li><li>ОВЕН</li><li>PROFINET</li><li>PROFIBUS</li><li>Modbus</li>
+                <li>Siemens</li><li>Allen-Bradley</li><li>ОВЕН</li><li>PROFINET</li><li>PROFIBUS</li><li>OPC</li><li>Modbus</li><li>FLS ECS</li><li>Alpha.SCADA</li><li>WinCC</li>
               </ul>
             </div>
           </li>
@@ -1308,7 +1308,7 @@
             <span class="masthead__index" aria-hidden="true">05</span>
             <span class="masthead__label">Стек</span>
             <span class="masthead__rule" aria-hidden="true"></span>
-            <span class="masthead__meta">7 групп · 51 позиция</span>
+            <span class="masthead__meta">7 групп · 47 позиций</span>
           </div>
           <h2 class="masthead__title" id="stack-title">Техническая<br class="br-wide"> комплектация.</h2>
           <p class="masthead__lead">Семь групп — контроллеры и среды разработки, SCADA и HMI, языки МЭК 61131-3, сети, полевой уровень, данные и проектирование. Только то, что применяю в работе.</p>
@@ -1325,14 +1325,14 @@
               <span class="spec__num" aria-hidden="true">01</span>
               <h3 class="spec__name">ПЛК и среды разработки</h3>
               <ul class="spec__items" aria-label="ПЛК и среды разработки">
-                <li>Siemens S7-1500 / S7-1200 / S7-400 / S7-300</li><li>TIA Portal</li><li>STEP 7</li><li>WinCC</li><li>Allen-Bradley</li><li>RSLogix 5000</li><li>GE Fanuc</li><li>Proficy Machine Edition</li><li>Mitsubishi FX</li><li>ОВЕН</li><li>CODESYS</li><li>Weintek</li><li>METSO</li><li>ACESYS</li>
+                <li>Siemens S7-1500 / 200 / 400 / 300</li><li>TIA Portal</li><li>STEP7</li><li>Allen-Bradley</li><li>RSLogix 5000</li><li>GE Fanuc</li><li>Proficy ME</li><li>Mitsubishi</li><li>ОВЕН</li><li>CODESYS</li><li>ACESYS</li>
               </ul>
             </li>
             <li class="spec__row">
               <span class="spec__num" aria-hidden="true">02</span>
               <h3 class="spec__name">SCADA и HMI</h3>
               <ul class="spec__items" aria-label="SCADA и HMI">
-                <li>Proficy CIMPLICITY</li><li>WinCC</li><li>Alpha.SCADA</li><li>FLS ECS8</li><li>ECS7</li><li>Weintek</li><li>Siemens OP MP-277</li><li>Siemens OP KT-700 Basic</li>
+                <li>WinCC</li><li>Alpha.SCADA</li><li>FLS ECS</li><li>Weintek</li><li>Siemens OP</li><li>FactoryTalk</li><li>Proficy CIMPLICITY</li>
               </ul>
             </li>
             <li class="spec__row">
@@ -1640,7 +1640,7 @@
                   </span>
                   <span class="gh-card__name">ECS7SEARCH</span>
                   <span class="gh-card__slug">SemonoffArt / ecs7search</span>
-                  <span class="gh-card__desc">Мгновенный поиск тегов SCADA FLS ECS7/ECS8 по мнемосхемам ЗИФ1/ЗИФ2, PDF-схемам, спискам I/O и базам ABB FLSA Pro — с визуальным выделением на скриншотах экранов и аналитикой аварий Bus Fault.</span>
+                  <span class="gh-card__desc">Мгновенный поиск тегов SCADA FLS ECS7/ECS8 по мнемосхемам ЗИФ1/ЗИФ2, PDF-схемам, спискам I/O и базам — с визуальным выделением на скриншотах экранов.</span>
                   <span class="gh-card__tags"><span>Python</span><span>Flask</span><span>ECS7 / ECS8</span><span>SCADA</span></span>
                 </span>
                 <span class="sr-only"> — открыть репозиторий на GitHub в новой вкладке</span>

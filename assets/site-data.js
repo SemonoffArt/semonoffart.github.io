@@ -38,33 +38,33 @@ window.SITE = {
     {
       id: 'kip', n: '01', short: 'КИП', label: 'Полевой уровень', title: 'КИП и исполнительные механизмы',
       text: 'Настраиваю датчики, приборы и частотные приводы, чтобы сигнал с поля был достоверным, а оборудование — управляемым.',
-      points: ['КИП: подбор, настройка, диагностика', 'Частотные приводы: ABB ACS, Schneider Altivar ATV, INVT Goodrive', 'Устройства плавного пуска и защиты: SIMOCODE', 'Монтаж, ПНР и шефмонтаж на объекте'],
+      points: ['КИП: подбор, настройка, диагностика', 'Частотные приводы: ABB ACS, Schneider Altivar ATV, INVT Goodrive', 'Устройства пуска и защиты: SIMOCODE', 'Монтаж, ПНР и шефмонтаж на объекте'],
     },
     {
       id: 'plc', n: '02', short: 'ПЛК', label: 'Логика', title: 'ПЛК и прикладные алгоритмы',
       text: 'Программирую контроллеры разных производителей и пишу логику, которую можно проверить, сопровождать и масштабировать.',
-      points: ['Siemens S7-1500 / S7-1200 / S7-400 / S7-300 /: TIA Portal, STEP 7, WinCC', 'Allen-Bradley RSLogix 5000, GE Fanuc, Proficy', 'ОВЕН, CODESYS, Mitsubishi FX', 'МЭК 61131-3: LD, FBD, IL, STL, ST'],
+      points: ['Siemens S7-1500 / 1200 / 400 / 300: TIA Portal, STEP7', 'Allen-Bradley: RSLogix 5000; GE IP (Fanuc): Proficy', 'ОВЕН, CODESYS, Mitsubishi', 'МЭК 61131-3: LD, FBD, IL, STL, ST'],
     },
     {
       id: 'net', n: '03', short: 'СЕТИ', label: 'Связь', title: 'Промышленные сети и обмен данными',
       text: 'Собираю связность объекта: от полевой шины до обмена с верхним уровнем и внешними сервисами.',
-      points: ['Ethernet, TCP/IP', 'PROFINET, PROFIBUS', 'Modbus, RS-485', 'Обмен ПЛК ↔ SCADA ↔ базы данных и сервисы'],
+      points: ['Ethernet, TCP/IP', 'OPC, PROFINET, PROFIBUS', 'Modbus, RS-485', 'Обмен ПЛК ↔ SCADA ↔ базы данных и сервисы'],
     },
     {
       id: 'hmi', n: '04', short: 'HMI / SCADA', label: 'Интерфейс', title: 'HMI, SCADA и данные для решений',
       text: 'Делаю интерфейсы, в которых видно состояние процесса, и собираю данные так, чтобы ими можно было пользоваться.',
-      points: ['WinCC, Proficy CIMPLICITY, FactoryTalk, PCVue, FLS ECS8', 'Панели оператора Siemens: OP MP-277, OP KT-700 Basic, Weintek', 'Python, MS SQL, InfluxDB, Grafana, Zabbix', 'Отчёты, тренды, визуализация и диспетчеризация'],
+      points: ['WinCC, Proficy CIMPLICITY, FactoryTalk, Alpha.SCADA, FLS ECS, PCVue', 'Панели оператора Siemens, Weintek', 'MS SQL, InfluxDB, Python, Grafana', 'Отчёты, тренды, визуализация и диспетчеризация'],
     },
   ],
 
   skills: [
     {
       title: 'ПЛК и среды разработки',
-      items: ['Siemens S7-1500 / S7-1200 / S7-400 / S7-300', 'TIA Portal', 'STEP 7', 'WinCC', 'Allen-Bradley', 'RSLogix 5000', 'GE Fanuc', 'Proficy Machine Edition', 'Mitsubishi FX', 'ОВЕН', 'CODESYS', 'Weintek', 'METSO', 'ACESYS'],
+      items: ['Siemens S7-1500 / 200 / 400 / 300', 'TIA Portal', 'STEP7', 'Allen-Bradley', 'RSLogix 5000', 'GE Fanuc', 'Proficy ME', 'Mitsubishi', 'ОВЕН', 'CODESYS', 'ACESYS'],
     },
     {
       title: 'SCADA и HMI',
-      items: ['Proficy CIMPLICITY', 'WinCC', 'Alpha.SCADA', 'FLS ECS8', 'ECS7', 'Weintek', 'Siemens OP MP-277', 'Siemens OP KT-700 Basic'],
+      items: ['WinCC', 'Alpha.SCADA', 'FLS ECS', 'Weintek', 'Siemens OP', 'FactoryTalk', 'Proficy CIMPLICITY'],
     },
     {
       title: 'Языки МЭК 61131-3',
@@ -99,10 +99,10 @@ window.SITE = {
       bullets: [
         'Разработка и обслуживание нижнего, среднего и верхнего уровней АСУ ТП: Siemens, Allen-Bradley, ОВЕН',
         'ПНР, монтаж и шефмонтаж; настройка КИП и частотного привода',
-        'Сети Ethernet, PROFINET, PROFIBUS, Modbus; технологическое видеонаблюдение',
+        'Сети Ethernet, PROFINET, PROFIBUS, OPC, Modbus; технологическое видеонаблюдение',
         'Документация и сопровождение действующего производства',
       ],
-      tags: ['Siemens', 'Allen-Bradley', 'ОВЕН', 'PROFINET', 'PROFIBUS', 'Modbus'],
+      tags: ['Siemens', 'Allen-Bradley', 'ОВЕН', 'PROFINET', 'PROFIBUS', 'OPC', 'Modbus', 'FLS ECS', 'Alpha.SCADA', 'WinCC'],
     },
     {
       period: '2003 — 2014',
