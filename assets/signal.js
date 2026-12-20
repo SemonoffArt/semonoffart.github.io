@@ -7,6 +7,9 @@
      4. Мобильное меню: aria-label и подпись переключателя.
      5. Сквозная сигнальная шина: провода соединяют разделы 01–07, импульсы
         бегут по ним вслед за прокруткой страницы (вверх — обратно).
+     6. «Технологический процесс»: анимации линии переработки включаются
+        только в кадре; телеметрия HMI-контура обновляется по таймеру
+        (без rAF-циклов) и замирает вне экрана и при reduced motion.
    Всё уважает prefers-reduced-motion; бесконечных rAF-циклов нет.
    ========================================================================== */
 (function () {
@@ -113,25 +116,48 @@
       modules.forEach(function (module) { module.classList.add('is-live'); });
     }
 
-    if (motionQuery.matches || !('IntersectionObserver' in window)) {
+    /* Микроанимации иконок идут только пока карточка в кадре и вкладка активна:
+       is-live зажигается один раз, is-on-screen — обратимо. */
+    if (typeof window.IntersectionObserver !== 'function') {
       lightAll();
       return;
     }
 
-    var observer = new IntersectionObserver(function (entries) {
+    var onScreen = modules.map(function () { return false; });
+    function syncScreen() {
+      modules.forEach(function (module, index) {
+        module.classList.toggle('is-on-screen', !document.hidden && onScreen[index]);
+      });
+    }
+
+    var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-live');
-        observer.unobserve(entry.target);
+        revealObserver.unobserve(entry.target);
       });
     }, { threshold: 0.28, rootMargin: '0px 0px -7% 0px' });
 
-    modules.forEach(function (module) { observer.observe(module); });
+    var screenObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var index = modules.indexOf(entry.target);
+        if (index < 0) return;
+        onScreen[index] = entry.isIntersecting;
+      });
+      syncScreen();
+    }, { threshold: 0.12 });
+
+    modules.forEach(function (module) {
+      revealObserver.observe(module);
+      screenObserver.observe(module);
+    });
+    document.addEventListener('visibilitychange', syncScreen);
 
     onMotionChange(function () {
       if (motionQuery.matches) {
-        observer.disconnect();
+        revealObserver.disconnect();
         lightAll();
+        syncScreen();
       }
     });
   }
@@ -593,12 +619,128 @@
     build();
   }
 
+
+  /* ---------------------------------------------------------------------- */
+  /* 6. Технологический процесс: телеметрия HMI-контура                      */
+  /* ---------------------------------------------------------------------- */
+  function initProcess() {
+    var root = document.querySelector('[data-process]');
+    if (!root) return;
+
+    var pvEl = root.querySelector('[data-process-pv]');
+    var feederEl = root.querySelector('[data-process-feeder]');
+    var chart = root.querySelector('[data-process-chart]');
+    var area = root.querySelector('[data-process-area]');
+    var endDot = root.querySelector('[data-process-end]');
+    if (!pvEl || !feederEl || !chart || !area || !endDot) return;
+
+    var SP = 850;
+    var N = 40;
+    var TICK_MS = 780;
+    var X0 = 6;
+    var X1 = 354;
+    var Y_SP = 48;
+    var Y_BOTTOM = 86;
+    var SCALE = 2.7;
+    var phase = 0;
+    var history = [];
+    var timer = null;
+    var inView = false;
+    var reduced = motionQuery.matches;
+
+    /* Детерминированная имитация: PV — загрузка МПСИ — колеблется около
+       уставки 850 т/ч, питатель отрабатывает отклонение в противофазе. */
+    function pvAt(t) {
+      return SP + 4.6 * Math.sin(t * 0.52 - 0.7) + 1.4 * Math.sin(t * 1.9 + 0.7);
+    }
+    function feederAt(t) {
+      return 64 - 2.2 * Math.sin(t * 0.52 + 0.25) + 0.4 * Math.sin(t * 1.9 + 0.2);
+    }
+    function seed() {
+      history = [];
+      for (var i = N - 1; i >= 0; i--) history.push(pvAt(phase - i));
+    }
+    function paintChart() {
+      var d = '';
+      for (var i = 0; i < history.length; i++) {
+        var x = X0 + (X1 - X0) * i / (N - 1);
+        var y = Y_SP - (history[i] - SP) * SCALE;
+        d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        if (i === history.length - 1) {
+          endDot.setAttribute('cx', x.toFixed(1));
+          endDot.setAttribute('cy', y.toFixed(1));
+        }
+      }
+      chart.setAttribute('d', d);
+      area.setAttribute('d', d + ' L' + X1 + ' ' + Y_BOTTOM + ' L' + X0 + ' ' + Y_BOTTOM + ' Z');
+    }
+    function paintReadouts() {
+      var pv = Math.round(pvAt(phase));
+      var feeder = Math.round(feederAt(phase));
+      pvEl.textContent = String(pv);
+      feederEl.textContent = String(feeder);
+      root.setAttribute('data-pv', String(pv));
+    }
+    function reset() {
+      phase = 0;
+      seed();
+      paintReadouts();
+      paintChart();
+    }
+    function tick() {
+      phase += 1;
+      history.push(pvAt(phase));
+      history.shift();
+      paintReadouts();
+      paintChart();
+    }
+    function sync() {
+      var shouldRun = !reduced && inView && !document.hidden;
+      if (shouldRun) {
+        root.classList.add('is-running');
+        if (!timer) timer = window.setInterval(tick, TICK_MS);
+      } else {
+        root.classList.remove('is-running');
+        if (timer) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      }
+    }
+
+    seed();
+    paintReadouts();
+    paintChart();
+
+    if (typeof window.IntersectionObserver === 'function') {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          inView = entry.isIntersecting;
+          sync();
+        });
+      }, { threshold: 0.12 });
+      observer.observe(root);
+
+      document.addEventListener('visibilitychange', sync);
+      onMotionChange(function () {
+        reduced = motionQuery.matches;
+        if (reduced) reset();
+        sync();
+      });
+    } else {
+      /* Без IntersectionObserver не запускаем таймер и анимации:
+         показываем статичную мнемосхему с исходными значениями. */
+      root.classList.remove('is-running');
+    }
+  }
+
   function init() {
     initTower();
     initModules();
     initParallax();
     initMenuLabel();
     initWirebus();
+    initProcess();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

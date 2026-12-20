@@ -279,6 +279,323 @@
     </div>
 
     <!-- ==================================================================
+         ТЕХНОЛОГИЧЕСКИЙ ПРОЦЕСС · анимированная линия автоматизации
+         ================================================================== -->
+    <section class="process" id="process" aria-labelledby="process-title" data-process>
+      <div class="process__mesh" aria-hidden="true"></div>
+      <div class="shell process__inner">
+        <header class="process__head" data-reveal="fade">
+          <div class="process__intro">
+            <p class="process__kicker"><span class="process__pulse" aria-hidden="true"></span>Технологический процесс · в движении</p>
+            <h2 class="process__title" id="process-title">Руда идёт.<br> <span class="process__title-accent">Контур держит.</span></h2>
+            <p class="process__lead">Один замкнутый контур: датчики измеряют, ПЛК решает, приводы действуют, SCADA показывает, а отчёт сохраняет результат. Так автоматизация выглядит в движении.</p>
+          </div>
+
+          <!-- Иллюстративный HMI-контур: цифры и тренд обновляет signal.js -->
+          <div class="process__hmi" role="img" aria-label="Иллюстрация замкнутого контура регулирования загрузки МПСИ: уставка 850 тонн в час, фактическая загрузка около 850, питатель открыт примерно на 64 процента, режим автомат.">
+            <div class="process__hmi-top" aria-hidden="true">
+              <span class="process__hmi-dots"><i></i><i></i><i></i></span>
+              <span class="process__hmi-name">Контур 101 · загрузка МПСИ</span>
+              <span class="process__hmi-mode"><i></i>Автомат</span>
+            </div>
+            <div class="process__readouts" aria-hidden="true">
+              <div class="p-readout">
+                <span class="p-readout__k">SP · уставка</span>
+                <span class="p-readout__v"><b data-process-sp>850</b><i>т/ч</i></span>
+              </div>
+              <div class="p-readout p-readout--pv">
+                <span class="p-readout__k">PV · факт</span>
+                <span class="p-readout__v"><b data-process-pv>848</b><i>т/ч</i></span>
+              </div>
+              <div class="p-readout">
+                <span class="p-readout__k">Питатель</span>
+                <span class="p-readout__v"><b data-process-feeder>64</b><i>%</i></span>
+              </div>
+            </div>
+            <div class="process__scope" aria-hidden="true">
+              <svg viewBox="0 0 360 96" preserveAspectRatio="none" focusable="false">
+                <defs>
+                  <linearGradient id="process-scope-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ff5a1f" stop-opacity=".3"/>
+                    <stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g class="process__scope-grid">
+                  <path d="M6 14 H354 M6 48 H354 M6 82 H354 M6 14 V86 M93 14 V86 M180 14 V86 M267 14 V86 M354 14 V86"/>
+                </g>
+                <line class="process__scope-sp" x1="6" y1="48" x2="354" y2="48"/>
+                <path class="process__scope-area" data-process-area d="M6.0 55.1 L14.9 63.0 L23.8 60.8 L32.8 51.0 L41.7 49.3 L50.6 45.7 L59.5 34.8 L68.5 34.1 L77.4 40.6 L86.3 40.1 L95.2 43.9 L104.2 56.4 L113.1 59.5 L122.0 56.6 L130.9 60.5 L139.8 58.2 L148.8 46.0 L157.7 41.9 L166.6 41.7 L175.5 34.2 L184.5 33.8 L193.4 43.9 L202.3 47.3 L211.2 49.2 L220.2 59.6 L229.1 62.9 L238.0 56.0 L246.9 55.2 L255.8 53.4 L264.8 41.4 L273.7 35.8 L282.6 39.2 L291.5 36.6 L300.5 36.6 L309.4 48.3 L318.3 54.6 L327.2 54.0 L336.2 60.4 L345.1 63.2 L354.0 53.6 L354 86 L6 86 Z"/>
+                <path class="process__scope-line" data-process-chart d="M6.0 55.1 L14.9 63.0 L23.8 60.8 L32.8 51.0 L41.7 49.3 L50.6 45.7 L59.5 34.8 L68.5 34.1 L77.4 40.6 L86.3 40.1 L95.2 43.9 L104.2 56.4 L113.1 59.5 L122.0 56.6 L130.9 60.5 L139.8 58.2 L148.8 46.0 L157.7 41.9 L166.6 41.7 L175.5 34.2 L184.5 33.8 L193.4 43.9 L202.3 47.3 L211.2 49.2 L220.2 59.6 L229.1 62.9 L238.0 56.0 L246.9 55.2 L255.8 53.4 L264.8 41.4 L273.7 35.8 L282.6 39.2 L291.5 36.6 L300.5 36.6 L309.4 48.3 L318.3 54.6 L327.2 54.0 L336.2 60.4 L345.1 63.2 L354.0 53.6"/>
+                <circle class="process__scope-end" data-process-end cx="354.0" cy="53.6" r="3.2"/>
+              </svg>
+              <div class="process__scope-meta">
+                <span><i class="process__key process__key--pv"></i>PV · факт</span>
+                <span><i class="process__key process__key--sp"></i>SP · уставка</span>
+                <span>окно 30 с</span>
+              </div>
+            </div>
+            <div class="process__hmi-foot" aria-hidden="true">
+              <span><i></i>Сигнал жив</span>
+              <span>ПЛК S7-1500</span>
+              <span>скан 100 мс</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="process__stage" data-reveal="fade">
+          <ol class="process__flow" aria-label="Цепочка переработки: загрузка, измельчение, флотация, сгущение, учёт и отчёт">
+            <!-- 01 · Загрузка -->
+            <li class="p-step">
+              <div class="p-step__viz">
+                <div class="p-step__viz-head"><span class="p-step__num" aria-hidden="true">01</span><span class="p-step__tag">WIT-101</span></div>
+                <svg class="p-viz" viewBox="0 0 200 124" aria-hidden="true" focusable="false">
+                  <!-- бункер -->
+                  <path class="ln fill-panel" d="M42 10 H106 L92 46 H56 Z"/>
+                  <path class="ln ln-soft ln-thin" d="M49 17 H99 M53 24 H95"/>
+                  <path class="fill-orange" d="M62 28 l7 -4 6 4 -2 6 -8 1 z" opacity=".9"/>
+                  <path class="fill-bone" d="M80 30 l5 -3 5 3 -2 5 -6 1 z" opacity=".55"/>
+                  <!-- падающая руда -->
+                  <g class="p-ore" style="--d:-.2s"><path class="fill-orange" d="M68 49 l5 -3 5 4 -2 5 -6 0 z"/></g>
+                  <g class="p-ore" style="--d:-1s"><path class="fill-bone" d="M79 48 l4 -2 5 3 -2 5 -6 0 z"/></g>
+                  <g class="p-ore" style="--d:-1.8s"><path class="fill-orange" d="M74 52 l4 -2 4 4 -2 4 -5 -1 z"/></g>
+                  <!-- лента -->
+                  <path class="ln" d="M24 84 H176 M32 96 H168"/>
+                  <circle class="ln fill-deep" cx="31" cy="90" r="8.5"/>
+                  <circle class="ln fill-deep" cx="169" cy="90" r="8.5"/>
+                  <circle class="ln ln-thin ln-soft" cx="31" cy="90" r="2.6"/>
+                  <circle class="ln ln-thin ln-soft" cx="169" cy="90" r="2.6"/>
+                  <path class="ln ln-soft" d="M56 96 V110 M146 96 V110 M100 96 V110"/>
+                  <!-- руда на ленте -->
+                  <g transform="translate(58 77)"><g class="p-belt-ore" style="--d:-.3s"><path class="fill-orange" d="M0 7 l5 -6 8 3 -1 6 -8 1 z"/></g></g>
+                  <g transform="translate(58 77)"><g class="p-belt-ore" style="--d:-1.5s"><path class="fill-bone" d="M0 7 l4 -5 7 2 -1 6 -7 1 z"/></g></g>
+                  <g transform="translate(58 77)"><g class="p-belt-ore" style="--d:-2.6s"><path class="fill-orange" d="M0 7 l6 -6 7 3 -2 6 -7 0 z" opacity=".8"/></g></g>
+                  <!-- датчик расхода -->
+                  <path class="ln ln-soft ln-thin" d="M154 73 V84"/>
+                  <circle class="ln fill-deep" cx="154" cy="68" r="4.6"/>
+                  <circle class="fill-green p-led" cx="154" cy="68" r="1.8" style="--d:-.2s"/>
+                  <path class="ln st-orange" d="M181 81 l7 6 -7 6" fill="none" stroke="var(--orange)"/>
+                </svg>
+              </div>
+              <div class="p-step__body">
+                <h3 class="p-step__name">Загрузка</h3>
+                <p class="p-step__desc">Питатель и лента подают руду в мельницу. Расход руды снимает датчик.</p>
+                <p class="p-step__signal"><i aria-hidden="true"></i><span>сигнал датчика → ПЛК</span></p>
+              </div>
+            </li>
+
+            <!-- 02 · Измельчение -->
+            <li class="p-step">
+              <div class="p-step__viz">
+                <div class="p-step__viz-head"><span class="p-step__num" aria-hidden="true">02</span><span class="p-step__tag">SIC-102</span></div>
+                <svg class="p-viz" viewBox="0 0 200 124" aria-hidden="true" focusable="false">
+                  <!-- вход и выход пульпы -->
+                  <path class="ln ln-soft" d="M8 25 H36 L52 37"/>
+                  <path class="dash-flow" d="M8 25 H36 L52 37"/>
+                  <path class="ln ln-soft" d="M126 86 L160 103 H192"/>
+                  <path class="dash-flow" d="M126 86 L160 103 H192"/>
+                  <!-- мельница -->
+                  <g transform="translate(90 64)">
+                    <circle class="ln ln-soft ln-thin p-gear-ring" r="47" stroke-dasharray="2.5 5.5"/>
+                    <circle class="ln fill-panel" r="42"/>
+                    <circle class="ln ln-soft ln-thin" r="34" stroke-dasharray="2 5"/>
+                    <g class="p-mill-rotor">
+                      <path class="ln" d="M-28 -10 L-21 0 M-12 -29 L-4 -22 M14 -29 L8 -21 M32 -10 L24 -2 M32 14 L23 8 M14 33 L8 24 M-12 33 L-4 24 M-30 12 L-21 6"/>
+                      <path class="fill-orange" d="M-26 14 Q-14 32 4 30 L-2 23 Q-15 25 -26 14 Z"/>
+                      <circle class="fill-bone" cx="-17" cy="14" r="3.6"/>
+                      <circle class="fill-orange" cx="4" cy="25" r="3"/>
+                      <circle class="fill-bone" cx="16" cy="8" r="2.6" opacity=".7"/>
+                    </g>
+                    <circle class="ln fill-deep" r="8"/>
+                    <circle class="ln ln-thin ln-soft" r="2.8"/>
+                  </g>
+                  <!-- привод -->
+                  <g transform="translate(134 102)"><g class="p-mill-pinion"><circle class="ln fill-deep" r="9"/><path class="ln ln-thin ln-soft" d="M-5 0 H5 M0 -5 V5"/></g></g>
+                  <path class="ln ln-soft ln-thin" d="M183 26 V44 H166"/>
+                  <circle class="fill-green p-led" cx="183" cy="23" r="2.6" style="--d:-.6s"/>
+                </svg>
+              </div>
+              <div class="p-step__body">
+                <h3 class="p-step__name">Измельчение</h3>
+                <p class="p-step__desc">Мельница SAG мелет руду в пульпу. Обороты регулирует частотный привод, мощность — под контролем.</p>
+                <p class="p-step__signal"><i aria-hidden="true"></i><span>сигнал датчика → ПЛК</span></p>
+              </div>
+            </li>
+
+            <!-- 03 · Флотация -->
+            <li class="p-step">
+              <div class="p-step__viz">
+                <div class="p-step__viz-head"><span class="p-step__num" aria-hidden="true">03</span><span class="p-step__tag">AIC-103</span></div>
+                <svg class="p-viz" viewBox="0 0 200 124" aria-hidden="true" focusable="false">
+                  <!-- воздушная магистраль и моторы -->
+                  <path class="ln ln-soft ln-thin" d="M22 12 H178 M20 8 V16 M180 8 V16"/>
+                  <path class="ln ln-soft ln-thin" d="M43 16 V24 M99 16 V24 M155 16 V24"/>
+                  <g>
+                    <rect class="ln fill-panel" x="34" y="24" width="18" height="14" rx="1.5"/>
+                    <circle class="fill-green p-led" cx="39" cy="31" r="1.8" style="--d:-.2s"/>
+                    <path class="ln ln-soft ln-thin" d="M43 38 V48"/>
+                  </g>
+                  <g>
+                    <rect class="ln fill-panel" x="90" y="24" width="18" height="14" rx="1.5"/>
+                    <circle class="fill-green p-led" cx="95" cy="31" r="1.8" style="--d:-.7s"/>
+                    <path class="ln ln-soft ln-thin" d="M99 38 V48"/>
+                  </g>
+                  <g>
+                    <rect class="ln fill-panel" x="146" y="24" width="18" height="14" rx="1.5"/>
+                    <circle class="fill-green p-led" cx="151" cy="31" r="1.8" style="--d:-1.1s"/>
+                    <path class="ln ln-soft ln-thin" d="M155 38 V48"/>
+                  </g>
+                  <!-- перелив между камерами -->
+                  <path class="ln ln-soft ln-thin" d="M66 43 H76 M122 43 H132 M178 43 H194"/>
+                  <path class="st-orange ln-thin" d="M178 43 H192" fill="none" stroke="var(--orange)" stroke-dasharray="2 4"/>
+                  <!-- камера 1 -->
+                  <g transform="translate(20 48)">
+                    <rect class="ln fill-panel" x="0" y="0" width="46" height="50" rx="2"/>
+                    <path class="ln ln-soft ln-thin" d="M4 15 H42"/>
+                    <path class="ln ln-soft" d="M23 0 V36"/>
+                    <g transform="translate(23 38)"><g class="p-impeller"><path class="ln" d="M-11 0 H11 M0 -8 V8"/><circle class="ln fill-deep" r="3"/></g></g>
+                    <g class="p-bubble" style="--d:-.2s"><circle class="fill-green" cx="11" cy="34" r="2.1"/></g>
+                    <g class="p-bubble" style="--d:-.8s"><circle class="fill-bone" cx="33" cy="33" r="1.7" opacity=".75"/></g>
+                    <g class="p-bubble" style="--d:-1.5s"><circle class="fill-green" cx="29" cy="36" r="1.5"/></g>
+                    <g class="p-bubble" style="--d:-2.1s"><circle class="fill-orange" cx="17" cy="32" r="1.4"/></g>
+                    <path class="p-froth" d="M-1 0 Q5 -6 11 0 T23 0 T35 0 T47 0" style="--d:-.3s"/>
+                  </g>
+                  <!-- камера 2 -->
+                  <g transform="translate(76 48)">
+                    <rect class="ln fill-panel" x="0" y="0" width="46" height="50" rx="2"/>
+                    <path class="ln ln-soft ln-thin" d="M4 15 H42"/>
+                    <path class="ln ln-soft" d="M23 0 V36"/>
+                    <g transform="translate(23 38)"><g class="p-impeller" style="--d:-.45s"><path class="ln" d="M-11 0 H11 M0 -8 V8"/><circle class="ln fill-deep" r="3"/></g></g>
+                    <g class="p-bubble" style="--d:-.45s"><circle class="fill-bone" cx="12" cy="34" r="1.9" opacity=".8"/></g>
+                    <g class="p-bubble" style="--d:-1.1s"><circle class="fill-green" cx="32" cy="32" r="2.2"/></g>
+                    <g class="p-bubble" style="--d:-1.7s"><circle class="fill-green" cx="28" cy="36" r="1.5"/></g>
+                    <g class="p-bubble" style="--d:-2.4s"><circle class="fill-orange" cx="18" cy="31" r="1.6"/></g>
+                    <path class="p-froth" d="M-1 0 Q5 -6 11 0 T23 0 T35 0 T47 0" style="--d:-1.2s"/>
+                  </g>
+                  <!-- камера 3 -->
+                  <g transform="translate(132 48)">
+                    <rect class="ln fill-panel" x="0" y="0" width="46" height="50" rx="2"/>
+                    <path class="ln ln-soft ln-thin" d="M4 15 H42"/>
+                    <path class="ln ln-soft" d="M23 0 V36"/>
+                    <g transform="translate(23 38)"><g class="p-impeller" style="--d:-.9s"><path class="ln" d="M-11 0 H11 M0 -8 V8"/><circle class="ln fill-deep" r="3"/></g></g>
+                    <g class="p-bubble" style="--d:-.65s"><circle class="fill-green" cx="11" cy="34" r="2"/></g>
+                    <g class="p-bubble" style="--d:-1.3s"><circle class="fill-orange" cx="34" cy="34" r="1.8"/></g>
+                    <g class="p-bubble" style="--d:-1.9s"><circle class="fill-bone" cx="28" cy="33" r="1.8" opacity=".8"/></g>
+                    <g class="p-bubble" style="--d:-2.5s"><circle class="fill-green" cx="17" cy="35" r="1.5"/></g>
+                    <path class="p-froth" d="M-1 0 Q5 -6 11 0 T23 0 T35 0 T47 0" style="--d:-1.9s"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="p-step__body">
+                <h3 class="p-step__name">Флотация</h3>
+                <p class="p-step__desc">Камеры с воздухом и реагентами отделяют ценный минерал в пену.</p>
+                <p class="p-step__signal"><i aria-hidden="true"></i><span>сигнал датчика → ПЛК</span></p>
+              </div>
+            </li>
+
+            <!-- 04 · Сгущение -->
+            <li class="p-step">
+              <div class="p-step__viz">
+                <div class="p-step__viz-head"><span class="p-step__num" aria-hidden="true">04</span><span class="p-step__tag">DIT-104</span></div>
+                <svg class="p-viz" viewBox="0 0 200 124" aria-hidden="true" focusable="false">
+                  <!-- питание сгустителя -->
+                  <path class="ln ln-soft" d="M8 58 H50"/>
+                  <path class="dash-flow" d="M8 58 H50"/>
+                  <g transform="translate(94 64)">
+                    <!-- корпус и зоны -->
+                    <circle class="ln fill-panel" r="46"/>
+                    <circle class="ln ln-soft ln-thin" r="38" stroke-dasharray="2 5"/>
+                    <circle class="ln ln-soft ln-thin" r="29"/>
+                    <!-- хлопья, оседающие к центру -->
+                    <g class="p-floc" style="--fx:30px;--fy:14px;--d:-.4s"><circle class="fill-orange" cx="-34" cy="-15" r="2.6"/></g>
+                    <g class="p-floc" style="--fx:-27px;--fy:17px;--d:-1.5s"><circle class="fill-bone" cx="29" cy="-14" r="2.2" opacity=".8"/></g>
+                    <g class="p-floc" style="--fx:-31px;--fy:-12px;--d:-2.6s"><circle class="fill-orange" cx="34" cy="15" r="2.4"/></g>
+                    <g class="p-floc" style="--fx:18px;--fy:-22px;--d:-3.4s"><circle class="fill-bone" cx="-20" cy="24" r="2" opacity=".75"/></g>
+                    <!-- вращающийся мост-скребок -->
+                    <g class="p-rake">
+                      <path class="ln" d="M-46 0 H46"/>
+                      <path class="ln ln-thin" d="M-37 -6 V6 M-29 -4 V4 M29 -4 V4 M37 -6 V6"/>
+                      <circle class="fill-orange" r="2.4"/>
+                    </g>
+                    <!-- центральный стакан -->
+                    <circle class="ln fill-deep" r="10"/>
+                    <circle class="ln ln-thin ln-soft" r="4"/>
+                  </g>
+                  <!-- слив -->
+                  <path class="ln fill-panel" d="M132 84 L186 96 L184 106 L130 94 Z"/>
+                  <path class="dash-flow" d="M136 89 L181 100"/>
+                  <path class="ln ln-soft ln-thin" d="M185 26 V70 H182"/>
+                  <circle class="fill-green p-led" cx="185" cy="23" r="2.6" style="--d:-.8s"/>
+                </svg>
+              </div>
+              <div class="p-step__body">
+                <h3 class="p-step__name">Сгущение</h3>
+                <p class="p-step__desc">Сгуститель отбирает воду: плотность и уровень возвращаются к уставке.</p>
+                <p class="p-step__signal"><i aria-hidden="true"></i><span>сигнал датчика → ПЛК</span></p>
+              </div>
+            </li>
+
+            <!-- 05 · Учёт и отчёт -->
+            <li class="p-step">
+              <div class="p-step__viz">
+                <div class="p-step__viz-head"><span class="p-step__num" aria-hidden="true">05</span><span class="p-step__tag">SCADA</span></div>
+                <svg class="p-viz" viewBox="0 0 200 124" aria-hidden="true" focusable="false">
+                  <!-- стойка ПЛК -->
+                  <rect class="ln fill-panel" x="8" y="34" width="66" height="68"/>
+                  <path class="ln ln-soft" d="M8 42 H74 M24 42 V102 M40 42 V102 M56 42 V102"/>
+                  <path class="ln ln-soft ln-thin" d="M12 96 H20 M28 96 H36 M44 96 H52 M60 96 H68"/>
+                  <circle class="fill-green p-led" cx="16" cy="52" r="2" style="--d:-.1s"/>
+                  <circle class="fill-green p-led" cx="16" cy="60" r="2" style="--d:-.5s"/>
+                  <circle class="fill-orange p-led" cx="16" cy="68" r="2" style="--d:-.9s"/>
+                  <circle class="fill-green p-led" cx="32" cy="52" r="2" style="--d:-.3s"/>
+                  <circle class="fill-orange p-led" cx="32" cy="60" r="2" style="--d:-.7s"/>
+                  <circle class="fill-green p-led" cx="32" cy="68" r="2" style="--d:-1.1s"/>
+                  <circle class="fill-bone p-led" cx="32" cy="76" r="1.6" style="--d:-.5s"/>
+                  <circle class="fill-green p-led" cx="48" cy="52" r="2" style="--d:-.6s"/>
+                  <circle class="fill-green p-led" cx="48" cy="60" r="2" style="--d:-.2s"/>
+                  <circle class="fill-orange p-led" cx="48" cy="68" r="2" style="--d:-1s"/>
+                  <circle class="fill-green p-led" cx="48" cy="76" r="2" style="--d:-.4s"/>
+                  <rect class="ln fill-deep" x="59" y="50" width="11" height="24" rx="1"/>
+                  <path class="ln ln-soft ln-thin" d="M62 55 H67 M62 60 H67 M62 65 H67"/>
+                  <!-- линия связи -->
+                  <path class="ln ln-soft" d="M74 60 H100"/>
+                  <path class="dash-flow dash-flow--green" d="M74 60 H100"/>
+                  <!-- панель оператора -->
+                  <rect class="ln fill-panel" x="100" y="26" width="92" height="62" rx="3"/>
+                  <path class="ln ln-soft ln-thin" d="M106 35 H186"/>
+                  <circle class="fill-orange" cx="110" cy="31" r="1.4"/>
+                  <circle class="fill-green" cx="115" cy="31" r="1.4"/>
+                  <circle class="fill-bone" cx="120" cy="31" r="1.4" opacity=".45"/>
+                  <rect class="ln fill-deep" x="106" y="41" width="80" height="41"/>
+                  <path class="ln ln-soft ln-thin" d="M106 54 H186 M106 68 H186 M126 41 V82 M146 41 V82 M166 41 V82"/>
+                  <path class="p-screen-line" d="M110 69 L120 63 L128 67 L138 55 L148 60 L158 52 L167 56 L176 48 L182 50"/>
+                  <path class="p-screen-scan" d="M110 69 L120 63 L128 67 L138 55 L148 60 L158 52 L167 56 L176 48 L182 50"/>
+                  <path d="M112 80 V75 H116 V80 Z" fill="#b9e05a"/>
+                  <path d="M120 80 V72 H124 V80 Z" fill="#ff5a1f"/>
+                  <path d="M128 80 V76 H132 V80 Z" fill="#b9e05a"/>
+                  <path d="M136 80 V73 H140 V80 Z" fill="#efe9dd" opacity=".45"/>
+                  <path class="ln" d="M140 88 V103 M122 107 H162 M128 102 H152"/>
+                  <circle class="fill-green p-led" cx="187" cy="81" r="2" style="--d:-.4s"/>
+                </svg>
+              </div>
+              <div class="p-step__body">
+                <h3 class="p-step__name">Учёт и отчёт</h3>
+                <p class="p-step__desc">ПЛК передаёт данные наверх: тренд, журнал событий и сменный отчёт.</p>
+                <p class="p-step__signal"><i aria-hidden="true"></i><span>данные → SCADA → отчёт</span></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="process__foot" data-reveal="fade">
+          <p class="process__formula" aria-label="Цикл управления: измерение, решение, управление, контроль">
+            <span>Измерение</span><i aria-hidden="true">→</i><span>Решение</span><i aria-hidden="true">→</i><span>Управление</span><i aria-hidden="true">→</i><span>Контроль</span>
+          </p>
+          <p class="process__note">Обратная связь замыкает контур: питатель меняет подачу — датчик снова её измеряет.</p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================================================================
          01 · О СЕБЕ
          ================================================================== -->
     <section class="section about" id="about" aria-labelledby="about-title">
@@ -432,7 +749,7 @@
             <div class="module__hero">
               <span class="module__abbr" aria-hidden="true">КИП</span>
               <span class="module__icon" aria-hidden="true">
-                <svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="13.5"/><path d="M20 20l6.5-7"/><circle cx="20" cy="20" r="1.8" fill="currentColor" stroke="none"/><path d="M20 3.5v3M36.5 20h-3M20 36.5v-3M3.5 20h3M8.3 8.3l2.1 2.1M31.7 8.3l-2.1 2.1M8.3 31.7l2.1-2.1M31.7 31.7l-2.1-2.1"/></svg>
+                <svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="13.5"/><path class="mod-needle" d="M20 20l6.5-7"/><circle cx="20" cy="20" r="1.8" fill="currentColor" stroke="none"/><path d="M20 3.5v3M36.5 20h-3M20 36.5v-3M3.5 20h3M8.3 8.3l2.1 2.1M31.7 8.3l-2.1 2.1M8.3 31.7l2.1-2.1M31.7 31.7l-2.1-2.1"/></svg>
               </span>
             </div>
             <h3 class="module__title" id="module-kip-title">КИП и исполнительные механизмы</h3>
@@ -458,7 +775,7 @@
             <div class="module__hero">
               <span class="module__abbr" aria-hidden="true">ПЛК</span>
               <span class="module__icon" aria-hidden="true">
-                <svg viewBox="0 0 40 40" focusable="false"><rect x="4" y="8" width="32" height="24" rx="1.5"/><path d="M11 8v24M17 8v24M23 8v24M29 8v24"/><circle cx="7.5" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="7.5" cy="17" r="1.1" fill="currentColor" stroke="none"/><path d="M31 29h3M31 33h3M6 33h6"/></svg>
+                <svg viewBox="0 0 40 40" focusable="false"><rect x="4" y="8" width="32" height="24" rx="1.5"/><path d="M11 8v24M17 8v24M23 8v24M29 8v24"/><circle class="mod-led mod-led--a" cx="7.5" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle class="mod-led mod-led--b" cx="7.5" cy="17" r="1.1" fill="currentColor" stroke="none"/><path d="M31 29h3M31 33h3M6 33h6"/></svg>
               </span>
             </div>
             <h3 class="module__title" id="module-plc-title">ПЛК и прикладные алгоритмы</h3>
@@ -484,7 +801,7 @@
             <div class="module__hero">
               <span class="module__abbr" aria-hidden="true">Сети</span>
               <span class="module__icon" aria-hidden="true">
-                <svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="8" r="4"/><circle cx="8" cy="31" r="4"/><circle cx="32" cy="31" r="4"/><path d="M18 11.6 10 27.4M22 11.6l8 15.8M12 31h16"/></svg>
+                <svg viewBox="0 0 40 40" focusable="false"><circle class="mod-node mod-node--a" cx="20" cy="8" r="4"/><circle class="mod-node mod-node--b" cx="8" cy="31" r="4"/><circle class="mod-node mod-node--c" cx="32" cy="31" r="4"/><path d="M18 11.6 10 27.4M22 11.6l8 15.8M12 31h16"/></svg>
               </span>
             </div>
             <h3 class="module__title" id="module-net-title">Промышленные сети и обмен данными</h3>
@@ -510,7 +827,7 @@
             <div class="module__hero">
               <span class="module__abbr module__abbr--long" aria-hidden="true">HMI / SCADA</span>
               <span class="module__icon" aria-hidden="true">
-                <svg viewBox="0 0 40 40" focusable="false"><rect x="4" y="6" width="32" height="22" rx="1.5"/><path d="M14 35h12M20 28v7"/><path d="m9.5 21 5-5 4 4 7-8"/><circle cx="25.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+                <svg viewBox="0 0 40 40" focusable="false"><rect x="4" y="6" width="32" height="22" rx="1.5"/><path d="M14 35h12M20 28v7"/><path class="mod-trend" d="m9.5 21 5-5 4 4 7-8"/><circle class="mod-dot" cx="25.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
               </span>
             </div>
             <h3 class="module__title" id="module-hmi-title">HMI, SCADA и данные для решений</h3>
