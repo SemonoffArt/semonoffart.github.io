@@ -2945,6 +2945,7 @@ strong { font-weight: 600; }
   --wire-copper: #dd8457;
   --wire-ochre: #d9ae63;
   --wire-stone: #ddd4c3;
+  --wire-sage: #8fa86c;
   --wire-casing: #2c2922;
 }
 
@@ -2970,63 +2971,88 @@ strong { font-weight: 600; }
   stroke-width: 0.7;
 }
 
-/* Точки на шине напротив разделов: только кольцо с точкой и деликатный
-   ореол при прохождении импульса; отводных линий к контенту нет. */
-.wb-node__halo {
-  fill: var(--wire-copper);
+/* ПЛК-модули на шине напротив разделов. Пока сигналы движутся
+   (wirebus[data-active="true"]), на каждом модуле мигают зелёные лампочки;
+   при прохождении импульса мимо модуля он вспыхивает зелёным ореолом. */
+.wb-plc__halo {
+  fill: var(--green);
   opacity: 0;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.2s ease;
 }
-.wb-node__ring {
-  fill: var(--wire-casing);
+.wb-plc__body {
+  fill: #171812;
   stroke: var(--wire-copper);
-  stroke-opacity: 0.95;
-  stroke-width: 1.6;
-  transition: fill 0.18s ease, stroke 0.18s ease, stroke-opacity 0.18s ease, stroke-width 0.18s ease;
+  stroke-width: 1.1;
+  transition: stroke 0.18s ease, fill 0.18s ease;
 }
-.wb-node__dot {
+.wb-plc__cap { fill: #34312a; }
+.wb-plc__bezel { fill: #0c0d09; }
+.wb-plc__led {
+  fill: #2a371f;
+  transition: fill 0.14s ease;
+}
+.wb-plc__label {
+  font-family: var(--font-mono);
+  font-size: 4.6px;
+  font-weight: 600;
+  letter-spacing: 0.35px;
   fill: var(--wire-stone);
-  transition: fill 0.18s ease;
+  pointer-events: none;
+  user-select: none;
 }
-.wb-node.is-live .wb-node__halo { opacity: 0.22; }
-.wb-node.is-live .wb-node__ring {
-  fill: var(--wire-stone);
-  stroke: var(--wire-casing);
-  stroke-opacity: 1;
-  stroke-width: 2.1;
+.wirebus[data-active="true"] .wb-plc__led {
+  fill: var(--green);
+  animation: wbPlcBlink 0.46s steps(1, end) infinite;
 }
-.wb-node.is-live .wb-node__dot { fill: var(--wire-copper); }
+.wirebus[data-active="true"] .wb-plc__led--2 { animation-delay: 0.14s; }
+.wirebus[data-active="true"] .wb-plc__led--3 { animation-delay: 0.28s; }
+.wb-node.is-live .wb-plc__halo { opacity: 0.24; }
+.wb-node.is-live .wb-plc__body {
+  fill: #1b1e13;
+  stroke: var(--green);
+}
+.wb-node.is-live .wb-plc__led { fill: #dcffa0; }
+@keyframes wbPlcBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.18; }
+}
 
 /* Импульсы: мягкое ядро, приглушённое кольцо и шлейф позади. */
 .wb-pulse {
+  --wb-gain: 0;
   will-change: transform, opacity;
 }
 .wb-pulse--orange { --wb-pulse: var(--wire-copper); }
 .wb-pulse--amber { --wb-pulse: var(--wire-ochre); }
 .wb-pulse--bone { --wb-pulse: var(--wire-stone); }
+.wb-pulse--green { --wb-pulse: var(--wire-sage); }
+/* Яркость импульса управляется --wb-gain (0 — покой, 1 — полный разгон):
+   скорость прокрутки разжигает ореол, кольцо и шлейф, а в покое оставляет
+   лишь тусклое тление (общая opacity группы тоже зависит от скорости). */
 .wb-pulse__tail {
   fill: none;
   stroke: var(--wb-pulse);
   stroke-width: 1.8;
   stroke-linecap: round;
-  opacity: 0.6;
+  opacity: calc(0.36 + 0.32 * var(--wb-gain, 0));
 }
 .wb-pulse__halo {
-  fill: var(--wb-pulse);
-  opacity: 0.2;
+  fill: var(--wb-pulse-halo, var(--wb-pulse));
+  opacity: calc(0.07 + 0.26 * var(--wb-gain, 0));
 }
 .wb-pulse--bone .wb-pulse__halo {
-  fill: var(--wire-copper);
-  opacity: 0.13;
+  fill: var(--wb-pulse-halo, var(--wire-copper));
+  opacity: calc(0.05 + 0.17 * var(--wb-gain, 0));
 }
 .wb-pulse__ring {
   fill: var(--wb-pulse);
-  fill-opacity: 0.95;
+  fill-opacity: calc(0.76 + 0.22 * var(--wb-gain, 0));
   stroke: var(--wire-casing);
   stroke-width: 1.5;
 }
-.wb-pulse__core { fill: var(--wire-stone); }
-.wb-pulse--bone .wb-pulse__core { fill: var(--wire-copper); }
+.wb-pulse__core { fill: var(--wb-pulse-core, var(--wire-stone)); }
+.wb-pulse--bone .wb-pulse__core { fill: var(--wb-pulse-core, var(--wire-copper)); }
+.wb-pulse--green .wb-pulse__ring { stroke-width: 1.85; }
 
 /* Номерной знак раздела загорается, когда импульс проходит мимо узла.
    Двойное кольцо строится от темы раздела (--focus), поэтому читается
@@ -3042,10 +3068,12 @@ strong { font-weight: 600; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wb-node__halo,
-  .wb-node__ring,
-  .wb-node__dot,
+  .wb-plc__halo,
+  .wb-plc__body,
+  .wb-plc__led,
   .masthead__index { transition: none !important; }
+  .wb-plc__led,
+  .wirebus[data-active="true"] .wb-plc__led { animation: none !important; }
   .wb-pulse { display: none !important; }
 }
 

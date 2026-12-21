@@ -234,18 +234,26 @@
     if (!bus) return;
 
     var SVG_NS = 'http://www.w3.org/2000/svg';
-    /* Экранная скорость импульсов относительно прокрутки: 1.8×.
-       При шаге колеса 100 px импульсы сдвигаются на 180 px — заметнее,
-       чем шаг между соседними импульсами (~230 px), поэтому поток
-       читается как бегущий, а не как «мигание» на месте. */
+    /* Максимальная скорость импульсов относительно прокрутки: 1.8×.
+       Скорость не задаётся позицией скролла напрямую: импульсы разгоняются
+       к ней с инерцией, а после остановки прокрутки катятся дальше и плавно
+       затухают. */
     var MOTION_SPEED = 1.8;
+    var PULSE_MAX_SPEED = 2400;     /* px/с — верхняя скорость импульсов */
+    var PULSE_SCROLL_TAU = 0.15;    /* с — сглаживание скорости прокрутки (держит импульс и после одного щелчка колеса) */
+    var PULSE_INERTIA_TAU = 0.30;   /* с — разгон и выбег импульсов */
+    var PULSE_STOP_SPEED = 3;       /* px/с — ниже считаем импульс остановившимся */
+    var PULSE_BRIGHT_REF = 800;     /* px/с — скорость полного разгорания (один щелчок колеса уже заметно разгорает) */
+    var PULSE_MIN_OPACITY = 0.18;   /* тусклое «тление» в покое */
     /* Импульсы идут навстречу друг другу: по оранжевой и янтарной жилам —
        по ходу прокрутки вниз, по костяной — против хода. При скролле вверх
        картина зеркалится. */
     var PULSE_DEFS = [
       { color: 'orange', wire: 0, dir: 1, phase: 0.06, size: 1.0 },
+      { color: 'green', wire: 0, dir: -1, phase: 0.14, size: 0.96 },
       { color: 'bone', wire: 2, dir: -1, phase: 0.22, size: 0.9 },
       { color: 'amber', wire: 1, dir: 1, phase: 0.36, size: 0.94 },
+      { color: 'green', wire: 2, dir: 1, phase: 0.46, size: 0.96 },
       { color: 'orange', wire: 0, dir: 1, phase: 0.56, size: 0.82 },
       { color: 'bone', wire: 2, dir: -1, phase: 0.72, size: 1.04 }
     ];
@@ -261,19 +269,44 @@
       readToken('--wire-ochre', '#d9ae63'),
       readToken('--wire-stone', '#ddd4c3')
     ];
+    /* Приглушённый зелёный для зелёных сигналов в покое и на малой скорости. */
+    var WIRE_SAGE = readToken('--wire-sage', '#8fa86c');
+    /* Основная палитра Signal: к ней разгораются импульсы на максимальной
+       скорости. В покое импульсы берут приглушённые цвета жил, на пике —
+       brand-цвета --orange / --amber / --bone / --green. */
+    var WIRE_HOT_COLORS = [
+      readToken('--orange', '#ff5a1f'),
+      readToken('--amber', '#ffb02e'),
+      readToken('--bone', '#efe9dd'),
+      readToken('--green', '#b9e05a')
+    ];
+    var PULSE_HOT_INDEX = { orange: 0, amber: 1, bone: 2, green: 3 };
+    function hexToRgb(hex) {
+      var h = String(hex || '').trim().replace('#', '');
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      var n = parseInt(h, 16);
+      if (!isFinite(n) || h.length !== 6) return [128, 128, 128];
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    function mixColor(from, to, t) {
+      var a = hexToRgb(from), b = hexToRgb(to);
+      return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ', ' + Math.round(a[1] + (b[1] - a[1]) * t) + ', ' + Math.round(a[2] + (b[2] - a[2]) * t) + ')';
+    }
     /* Шина идёт справа от центрального блока контента. Отступ считается от
-       правого края мачтхеда (контентной колонки) до оси жгута: 72 px, а на
-       узких окнах жгут прижимается к правому краю, сохраняя поля 10 px. */
+       правого края мачтхеда (контентной колонки) до оси жгута: 96 px, а на
+       узких окнах жгут прижимается к правому краю, сохраняя поля 12 px
+       (там размещаются ПЛК-модули). */
     var WIRE_MIN_CONTENT_RIGHT = 56;
-    var WIRE_RAIL_GAP = 72;
-    var WIRE_MIN_RAIL_RIGHT = 10;
+    var WIRE_RAIL_GAP = 96;
+    var WIRE_MIN_RAIL_RIGHT = 12;
     var state = { built: false, reduced: motionQuery.matches, nodes: [], pulses: [], geom: null };
-    var ticking = false;
     var rebuildTimer = null;
     var settleTimer = null;
-    var lastY = window.scrollY || 0;
-    var dirSign = 1;
-    var tailLen = 14;
+    /* Кинематика импульсов. momentum — общая экранная скорость (px/с) для
+       импульсов с dir=+1; импульсы с dir=-1 бегут в противоположную сторону.
+       travel — пройденный вдоль цикла путь; скорости и яркость считаются в
+       requestAnimationFrame и не привязаны к положению прокрутки. */
+    var motion = { running: false, raf: 0, lastTime: nowMs(), lastY: window.scrollY || 0, scrollVel: 0, momentum: 0, travel: 0, lastSign: 1 };
 
     function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
     function r2(value) { return Math.round(value * 100) / 100; }
@@ -341,7 +374,21 @@
       }
     }
 
+    function resetMotion() {
+      if (motion.raf) window.cancelAnimationFrame(motion.raf);
+      motion.raf = 0;
+      motion.running = false;
+      motion.lastTime = nowMs();
+      motion.lastY = window.scrollY || window.pageYOffset || 0;
+      motion.scrollVel = 0;
+      motion.momentum = 0;
+      motion.travel = 0;
+      motion.lastSign = 1;
+    }
+
     function build() {
+      resetMotion();
+      bus.setAttribute('data-active', 'false');
       if (state.pulses.length) state.pulses.forEach(function (p) { p.el.style.opacity = '0'; });
       stopSettle();
       clearLive();
@@ -361,7 +408,6 @@
       var offsets = [-4.5, 0, 4.5];
       var casingW = 4.4;
       var coreW = 1.7;
-      var ringR = 7.0;
       var capW = 20;
       var capH = 15;
       var nodes = [];
@@ -412,7 +458,7 @@
       var vh = window.innerHeight || 800;
       var margin = Math.round(clamp(vh * 0.08, 56, 84));
       var cycle = vh + margin * 2;
-      var liveRadius = 23;
+      var liveRadius = 26;
 
       state.geom = { W: W, docH: docH, railX: railX, contentRight: contentRight, startY: startY, endY: endY, offsets: offsets, vh: vh, margin: margin, cycle: cycle };
 
@@ -459,8 +505,9 @@
          номерного знака прямо на жгуте остаётся только точка-узел (ниже),
          которая вспыхивает, когда мимо проходит импульс. */
 
-      /* Импульсы. Их экранная позиция — функция прокрутки, поэтому при
-         скролле вниз они обгоняют страницу, а при скролле вверх бегут назад. */
+      /* Импульсы. Их экранная скорость следует за скоростью прокрутки с
+         инерцией: при разгоне яркость растёт, после остановки они катятся
+         дальше и постепенно гаснут до спокойного тления. */
       var pulseLayer = makeSvg('g', { 'class': 'wb-pulses' });
       PULSE_DEFS.forEach(function (def, index) {
         var scale = def.size;
@@ -471,27 +518,48 @@
           transform: 'translate(' + r2(railX + offsets[def.wire]) + ' -999)',
           opacity: '0'
         });
-        var tail = makeSvg('line', { 'class': 'wb-pulse__tail', x1: 0, y1: 0, x2: 0, y2: -tailLen });
+        var tail = makeSvg('line', { 'class': 'wb-pulse__tail', x1: 0, y1: 0, x2: 0, y2: -10 });
         g.appendChild(tail);
         g.appendChild(makeSvg('circle', { 'class': 'wb-pulse__halo', r: r2(12.5 * scale) }));
         g.appendChild(makeSvg('circle', { 'class': 'wb-pulse__ring', r: r2(6.0 * scale) }));
         g.appendChild(makeSvg('circle', { 'class': 'wb-pulse__core', r: r2(2.2 * scale) }));
         pulseLayer.appendChild(g);
-        state.pulses.push({ el: g, tail: tail, x: railX + offsets[def.wire], phase: def.phase, dir: def.dir });
+        var hotIdx = PULSE_HOT_INDEX[def.color];
+        state.pulses.push({
+          el: g, tail: tail, x: railX + offsets[def.wire], phase: def.phase, dir: def.dir,
+          muted: def.color === 'green' ? WIRE_SAGE : WIRE_COLORS[def.wire], hot: WIRE_HOT_COLORS[hotIdx],
+          mutedCore: def.color === 'bone' ? WIRE_COLORS[0] : WIRE_COLORS[2],
+          hotCore: def.color === 'bone' ? WIRE_HOT_COLORS[0] : WIRE_HOT_COLORS[2],
+          mutedHalo: def.color === 'bone' ? WIRE_COLORS[0] : (def.color === 'green' ? WIRE_SAGE : WIRE_COLORS[def.wire]),
+          hotHalo: def.color === 'bone' ? WIRE_HOT_COLORS[0] : WIRE_HOT_COLORS[hotIdx]
+        });
       });
       svg.appendChild(pulseLayer);
 
-      /* Узлы на шине: кольцо на проводе + световой ореол. */
+      /* Напротив каждого раздела на шине — миниатюрный ПЛК-модуль.
+         Пока сигналы движутся, на нём мигают зелёные лампочки; при
+         прохождении импульса мимо модуля он вспыхивает ярче. */
       var nodeLayer = makeSvg('g', { 'class': 'wb-nodes' });
       nodes.forEach(function (node) {
         var g = makeSvg('g', {
-          'class': 'wb-node',
+          'class': 'wb-node wb-plc',
           'data-node': node.sectionId || String(node.index),
-          'data-index': String(node.index).padStart(2, '0')
+          'data-index': String(node.index).padStart(2, '0'),
+          'data-x': r2(railX),
+          'data-y': r2(node.y),
+          transform: 'translate(' + r2(railX) + ' ' + r2(node.y) + ')'
         });
-        g.appendChild(makeSvg('circle', { 'class': 'wb-node__halo', cx: r2(railX), cy: r2(node.y), r: r2(ringR * 2.3) }));
-        g.appendChild(makeSvg('circle', { 'class': 'wb-node__ring', cx: r2(railX), cy: r2(node.y), r: r2(ringR) }));
-        g.appendChild(makeSvg('circle', { 'class': 'wb-node__dot', cx: r2(railX), cy: r2(node.y), r: 2 }));
+        g.appendChild(makeSvg('ellipse', { 'class': 'wb-plc__halo', cx: 0, cy: 0, rx: 19, ry: 25 }));
+        g.appendChild(makeSvg('rect', { 'class': 'wb-plc__body', x: -11, y: -18, width: 22, height: 36, rx: 2.6 }));
+        g.appendChild(makeSvg('rect', { 'class': 'wb-plc__cap', x: -8, y: -16, width: 16, height: 4, rx: 0.8 }));
+        [-6, 0, 6].forEach(function (x, i) {
+          g.appendChild(makeSvg('circle', { 'class': 'wb-plc__bezel', cx: x, cy: -6.5, r: 2.6 }));
+          g.appendChild(makeSvg('circle', { 'class': 'wb-plc__led wb-plc__led--' + (i + 1), cx: x, cy: -6.5, r: 1.6 }));
+        });
+        var mark = makeSvg('text', { 'class': 'wb-plc__label', x: 0, y: 5.4, 'text-anchor': 'middle' });
+        mark.textContent = 'PLC';
+        g.appendChild(mark);
+        g.appendChild(makeSvg('rect', { 'class': 'wb-plc__cap wb-plc__cap--bottom', x: -8, y: 12, width: 16, height: 4, rx: 0.8 }));
         nodeLayer.appendChild(g);
         node.el = g;
       });
@@ -499,59 +567,73 @@
       bus.appendChild(svg);
 
       state.nodes = nodes;
-      state.built = true;
       state.liveRadius = liveRadius;
       state.reduced = motionQuery.matches;
+      resetMotion();
+      state.built = true;
       bus.setAttribute('data-ready', 'true');
       bus.setAttribute('data-reduced', state.reduced ? 'true' : 'false');
-      lastY = window.scrollY || 0;
-      dirSign = 1;
-      tailLen = 14;
+      bus.setAttribute('data-active', 'false');
 
       if (state.reduced) {
         state.pulses.forEach(function (p) { p.el.style.opacity = '0'; });
       } else {
-        paint(lastY);
+        paint(motion.lastY, nowMs());
       }
     }
 
-    function paint(scrollY) {
+    function paint(scrollY, now) {
       var geom = state.geom;
       if (!geom || !state.built) return;
-      var vh = geom.vh, margin = geom.margin, cycle = geom.cycle, speed = MOTION_SPEED;
+      var margin = geom.margin, cycle = geom.cycle;
       var nodes = state.nodes;
       var live = new Array(nodes.length);
       for (var n = 0; n < nodes.length; n++) live[n] = false;
-      var now = nowMs();
+      var stamp = (typeof now === 'number') ? now : nowMs();
+      var momentum = motion.momentum;
+      var absSpeed = Math.abs(momentum);
+      /* Чем выше скорость — тем ярче разгорается импульс и длиннее его шлейф.
+         В покое остаётся лишь тусклое тление (PULSE_MIN_OPACITY). */
+      var gain = smooth(0, 1, clamp(absSpeed / PULSE_BRIGHT_REF, 0, 1));
+      bus.setAttribute('data-active', absSpeed > 8 ? 'true' : 'false');
+      if (absSpeed > PULSE_STOP_SPEED) motion.lastSign = momentum > 0 ? 1 : -1;
+      var tailNow = 10 + 28 * gain;
+      var brightness = PULSE_MIN_OPACITY + (1 - PULSE_MIN_OPACITY) * gain;
 
       for (var i = 0; i < state.pulses.length; i++) {
         var pulse = state.pulses[i];
-        var screenY = mod(scrollY * speed * pulse.dir + pulse.phase * cycle, cycle) - margin;
+        var screenY = mod(pulse.phase * cycle + motion.travel * pulse.dir, cycle) - margin;
         var docY = scrollY + screenY;
         var norm = (screenY + margin) / cycle;
         var fade = smooth(0, 0.085, norm) * (1 - smooth(0.915, 1, norm));
         var valid = docY >= geom.startY + 5 && docY <= geom.endY - 5;
-        var opacity = valid ? fade : 0;
+        var opacity = valid ? fade * brightness : 0;
         pulse.el.style.opacity = opacity < 0.012 ? '0' : opacity.toFixed(3);
+        pulse.el.style.setProperty('--wb-gain', gain.toFixed(3));
+        pulse.el.style.setProperty('--wb-pulse', mixColor(pulse.muted, pulse.hot, gain));
+        pulse.el.style.setProperty('--wb-pulse-core', mixColor(pulse.mutedCore, pulse.hotCore, gain));
+        pulse.el.style.setProperty('--wb-pulse-halo', mixColor(pulse.mutedHalo, pulse.hotHalo, gain));
         if (opacity <= 0.012) {
           pulse.lastY = null;
           pulse.lastOpacity = 0;
           continue;
         }
         pulse.el.setAttribute('transform', 'translate(' + r2(pulse.x) + ' ' + r2(docY) + ')');
-        pulse.tail.setAttribute('y2', String(-dirSign * pulse.dir * tailLen));
-        if (opacity > 0.12) {
+        pulse.tail.setAttribute('y2', String(-motion.lastSign * pulse.dir * tailNow));
+        /* Точка напротив раздела вспыхивает, только пока импульс реально
+           движется и достаточно ярок; неподвижное тление узлы не зажигает. */
+        if (absSpeed > 8 && opacity > 0.12) {
           for (var j = 0; j < nodes.length; j++) {
             if (Math.abs(docY - nodes[j].y) <= state.liveRadius) {
               live[j] = true;
             } else if (pulse.lastY !== null && pulse.lastOpacity > 0.12 &&
               Math.abs(docY - pulse.lastY) < 1200 &&
               (pulse.lastY - nodes[j].y) * (docY - nodes[j].y) <= 0) {
-              /* Импульс пересёк узел между кадрами (быстрый скролл или
-                 колесо мыши) — узел всё равно должен успеть загореться. */
+              /* Импульс пересёк узел между кадрами — точка всё равно
+                 должна вспыхнуть, даже на быстром рывке прокрутки. */
               live[j] = true;
             }
-            if (live[j]) nodes[j].until = now + 380;
+            if (live[j]) nodes[j].until = stamp + 380;
           }
         }
         pulse.lastY = docY;
@@ -561,30 +643,52 @@
       var anyLit = false;
       for (var k = 0; k < nodes.length; k++) {
         var node = nodes[k];
-        var lit = live[k] || (node.until > now);
+        var lit = live[k] || (node.until > stamp);
         setNodeLit(node, lit);
         if (lit) anyLit = true;
       }
       if (anyLit) scheduleSettle();
     }
 
-    function frame() {
-      ticking = false;
-      if (!state.built || state.reduced) return;
+    /* Кадр инерции. Скорость прокрутки оценивается по смещению scrollY между
+       кадрами и сглаживается; импульсы разгоняются к 1.8× этой скорости и
+       продолжают катиться, когда прокрутка уже остановилась. */
+    function tick() {
+      motion.raf = 0;
+      if (!state.built || state.reduced) { motion.running = false; return; }
+      var now = nowMs();
+      var dt = (now - motion.lastTime) / 1000;
+      if (!(dt > 0.0005)) dt = 0.0005;
+      if (dt > 0.05) dt = 0.05;
       var y = window.scrollY || window.pageYOffset || 0;
-      var delta = y - lastY;
-      if (Math.abs(delta) > 0.1) {
-        dirSign = delta > 0 ? 1 : -1;
-        tailLen = clamp(12 + Math.abs(delta) * 1.15, 12, 46);
-        lastY = y;
+      var dy = y - motion.lastY;
+      motion.lastY = y;
+      motion.lastTime = now;
+
+      var instantVel = dy / dt;
+      motion.scrollVel += (instantVel - motion.scrollVel) * (1 - Math.exp(-dt / PULSE_SCROLL_TAU));
+      var target = clamp(motion.scrollVel * MOTION_SPEED, -PULSE_MAX_SPEED, PULSE_MAX_SPEED);
+      motion.momentum += (target - motion.momentum) * (1 - Math.exp(-dt / PULSE_INERTIA_TAU));
+      if (Math.abs(motion.momentum) < PULSE_STOP_SPEED && Math.abs(target) < PULSE_STOP_SPEED) motion.momentum = 0;
+      motion.travel += motion.momentum * dt;
+      paint(y, now);
+
+      if (Math.abs(motion.momentum) > 0.01 || Math.abs(motion.scrollVel) > 0.5) {
+        motion.raf = window.requestAnimationFrame(tick);
+      } else {
+        motion.momentum = 0;
+        motion.scrollVel = 0;
+        motion.running = false;
       }
-      paint(y);
     }
+
     function request() {
-      if (ticking || !state.built || state.reduced) return;
-      ticking = true;
-      window.requestAnimationFrame(frame);
+      if (!state.built || state.reduced) return;
+      if (motion.running) return;
+      motion.running = true;
+      motion.raf = window.requestAnimationFrame(tick);
     }
+
     function scheduleRebuild() {
       if (rebuildTimer) window.clearTimeout(rebuildTimer);
       rebuildTimer = window.setTimeout(function () {
@@ -607,14 +711,14 @@
       state.reduced = motionQuery.matches;
       bus.setAttribute('data-reduced', state.reduced ? 'true' : 'false');
       if (state.reduced) {
+        resetMotion();
+        bus.setAttribute('data-active', 'false');
         stopSettle();
         state.pulses.forEach(function (p) { p.el.style.opacity = '0'; });
         clearLive();
       } else {
-        lastY = window.scrollY || 0;
-        dirSign = 1;
-        tailLen = 14;
-        paint(lastY);
+        resetMotion();
+        if (state.built) paint(motion.lastY, nowMs());
       }
     });
 
