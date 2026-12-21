@@ -265,12 +265,12 @@
        токены шины (--wire-*), чтобы не менять яркую палитру Signal у
        заголовков, кнопок и номерных знаков. */
     var WIRE_COLORS = [
-      readToken('--wire-copper', '#dd8457'),
-      readToken('--wire-ochre', '#d9ae63'),
-      readToken('--wire-stone', '#ddd4c3')
+      readToken('--wire-copper', '#c97a5c'),
+      readToken('--wire-ochre', '#c6a14b'),
+      readToken('--wire-stone', '#b8ad97')
     ];
     /* Приглушённый зелёный для зелёных сигналов в покое и на малой скорости. */
-    var WIRE_SAGE = readToken('--wire-sage', '#8fa86c');
+    var WIRE_SAGE = readToken('--wire-sage', '#98ab7b');
     /* Основная палитра Signal: к ней разгораются импульсы на максимальной
        скорости. В покое импульсы берут приглушённые цвета жил, на пике —
        brand-цвета --orange / --amber / --bone / --green. */
@@ -405,9 +405,13 @@
 
       var W = document.documentElement.clientWidth;
       var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-      var offsets = [-4.5, 0, 4.5];
-      var casingW = 4.4;
-      var coreW = 1.7;
+      /* Жилы разнесены на 6 px, изоляция уже шага: между проводами остаётся
+         просвет фона, поэтому на светлых разделах шина читается тремя
+         отдельными цветными жилами, а не одной серой полосой. */
+      var offsets = [-6, 0, 6];
+      var casingW = 3.8;
+      var coreW = 2.2;
+      var PLC_HALF_HEIGHT = 18.5;   /* половина высоты корпуса 36 px + 0.5 px обводки */
       var capW = 20;
       var capH = 15;
       var nodes = [];
@@ -419,6 +423,12 @@
         /* Правый край мачтхеда берём по фактическому rect (без rounding
            offsetLeft/offsetWidth), чтобы порог показа шины был точным. */
         var railRect = rail.getBoundingClientRect();
+        /* Нижняя разделительная линия мачтхеда — это border-bottom рельса.
+           По ней выравниваем низ корпуса ПЛК: модуль чуть приподнят
+           относительно линии, его нижняя грань лежит на второй линии. */
+        var railOff = offsetIn(rail, document.body);
+        var railBorderBottom = parseFloat(window.getComputedStyle(rail).borderBottomWidth) || 0;
+        var railLineY = railOff.y + rail.offsetHeight - railBorderBottom / 2;
         nodes.push({
           badge: badge,
           rail: rail,
@@ -426,7 +436,7 @@
           index: index + 1,
           x: o.x,
           railRight: railRect.right + (window.scrollX || window.pageXOffset || 0),
-          y: o.y + badge.offsetHeight / 2,
+          y: railLineY - PLC_HALF_HEIGHT,
           top: o.y,
           bottom: o.y + badge.offsetHeight,
           el: null,
@@ -449,7 +459,7 @@
       bus.hidden = false;
       bus.setAttribute('data-visible', 'true');
       var railX = Math.min(W - WIRE_MIN_RAIL_RIGHT, contentRight + WIRE_RAIL_GAP);
-      var startY = nodes[0].y - 28;
+      var startY = nodes[0].y - 52;
       var last = nodes[nodes.length - 1];
       var endSection = last.rail.closest('section');
       var sectionBottom = endSection ? offsetIn(endSection, document.body).y + endSection.offsetHeight : last.bottom;
