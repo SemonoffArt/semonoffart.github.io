@@ -1208,7 +1208,7 @@ strong { font-weight: 600; }
   color: var(--muted);
 }
 .badge__main { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
-.badge__photo { flex: none; width: 94px; border: 1.5px solid var(--ink); background: var(--ink); }
+.badge__photo { flex: none; width: 94px; border: 1.5px solid var(--ink); background: var(--ink-3); }
 .badge__photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .badge__who { min-width: 0; }
 .badge__surname {
