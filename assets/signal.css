@@ -943,7 +943,7 @@ strong { font-weight: 600; }
 /* ---- Hero: статистика ---- */
 .hero__stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: clamp(32px, 4.4vw, 54px);
   border-top: 2px solid var(--ink);
   border-bottom: 1px solid var(--rule);
@@ -990,6 +990,7 @@ strong { font-weight: 600; }
   .stat:nth-child(2n) { border-right: 0; padding-right: 0; padding-left: 14px; }
   .stat:nth-child(2n + 1) { padding-left: 0; }
   .stat:nth-child(n + 3) { border-bottom: 0; padding-bottom: 4px; }
+  .stat:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; padding-right: 0; }
   .stat:first-child,
   .stat:nth-child(2) { padding-top: 16px; }
   .stat__value { font-size: clamp(2.15rem, 10vw, 2.75rem); }
